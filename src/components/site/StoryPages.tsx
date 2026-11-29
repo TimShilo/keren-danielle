@@ -9,6 +9,7 @@ import { trackPointer } from "./FxButton";
 import { Eyebrow } from "./HomeHero";
 import { CandleFlame } from "./CandleFlame";
 import { CardStack } from "./CardStack";
+import { MasonryGallery } from "./MasonryGallery";
 import { DanielleCards } from "./InfoPages";
 import { MoreArrow, VideoCard } from "./HomeFeedSections";
 import { PageHero, type Crumb } from "./PageHero";
@@ -258,9 +259,43 @@ export function MomentsPage() {
     </>
   );
 }
-export const CreationsPage = () => (
-  <ListPage title="יצירות של דניאלי" crumbs={[HOME, ABOUT, DANIELLE, { label: "יצירות של דניאלי" }]} eyebrow={'על דניאלי ע"ה'} heading="יצירות של דניאלי" type="creation" current="/danielle/creations" />
-);
+export function CreationsPage() {
+  const q = useContentList("creation");
+  // every picture of every creation (the cover first, then the rest), each one once
+  const seen = new Set<string>();
+  const photos: { src: string; alt: string }[] = [];
+  for (const it of q.data ?? []) {
+    for (const src of [it.image, ...it.gallery.map((g) => g.src)]) {
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        photos.push({ src, alt: "יצירה של דניאלי" });
+      }
+    }
+  }
+  return (
+    <>
+      <PageHero title="יצירות של דניאלי" crumbs={[HOME, ABOUT, DANIELLE, { label: "יצירות של דניאלי" }]} />
+      <PageSections
+        sections={[
+          {
+            key: "gallery",
+            label: "יצירות של דניאלי",
+            tone: "glow",
+            children: (
+              <>
+                <Head eyebrow={'על דניאלי ע"ה'} title="יצירות של דניאלי" />
+                <div className="mx-auto mt-12 max-w-[1500px] lg:mt-[calc(var(--u)*70)]">
+                  {photos.length ? <MasonryGallery photos={photos} label="גלריית יצירות של דניאלי" /> : !q.isLoading && <p className="text-center text-xl">התוכן יתווסף בקרוב.</p>}
+                </div>
+              </>
+            ),
+          },
+          { key: "other", label: "עוד על דניאלי", tone: "dark", edge: "sag", children: <OtherPages current="/danielle/creations" /> },
+        ]}
+      />
+    </>
+  );
+}
 export const BooksPage = () => (
   <ListPage title="ראו אור" crumbs={[HOME, { label: "ראו אור" }]} eyebrow="ספרים ופרסומים" heading="ראו אור" intro="ספרים, חוברות ופרסומים שיצאו לאור לזכרה של דניאלי." type="book" />
 );
