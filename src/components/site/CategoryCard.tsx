@@ -1,4 +1,5 @@
-import { GraduationCap, Hospital, ScrollText, Users, type LucideIcon } from "lucide-react";
+import { GraduationCap, Hospital, Users, type LucideIcon } from "lucide-react";
+import { TorahIcon } from "./TorahIcon";
 
 /** Photos for sub-activities (by name); anything else falls back to the activity page's own image. */
 export const SUB_PHOTOS: Record<string, string> = {
@@ -60,13 +61,13 @@ export const MAIN_ICONS: Record<string, LucideIcon> = {
   "בריאות ורפואה": Hospital,
   "חינוך ולמידה": GraduationCap,
   "חברה ורווחה": Users,
-  "יהדות": ScrollText,
+  "יהדות": TorahIcon,
 };
 
 const BY_NAME: Record<string, { img: string; Icon: LucideIcon }> = {
   "בריאות ורפואה": { img: "/images/home/activities/cat-health.webp", Icon: Hospital },
   "חינוך ולמידה": { img: "/images/home/activities/cat-education.webp", Icon: GraduationCap },
-  "יהדות": { img: "/images/home/activities/cat-society.webp", Icon: ScrollText },
+  "יהדות": { img: "/images/home/activities/cat-society.webp", Icon: TorahIcon },
   "חברה ורווחה": { img: "/images/home/activities/cat-judaism.webp", Icon: Users },
 };
 
@@ -89,7 +90,7 @@ export function CategoryCard({
   icon?: LucideIcon | undefined;
 }) {
   const meta = BY_NAME[name];
-  const Icon = icon ?? meta?.Icon ?? ScrollText;
+  const Icon = icon ?? meta?.Icon ?? TorahIcon;
   const photo = image ?? meta?.img;
   return (
     <a

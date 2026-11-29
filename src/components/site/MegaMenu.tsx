@@ -1,7 +1,7 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useMegaMenu } from "@/lib/activities";
 import { MAIN_ICONS } from "./CategoryCard";
-import { ScrollText } from "lucide-react";
+import { TorahIcon } from "./TorahIcon";
 
 const THUMBS: Record<string, string> = {
   "בריאות ורפואה": "/images/home/activities/cat-health.webp",
@@ -30,7 +30,7 @@ export function MegaMenu({ onNavigate }: { onNavigate?: () => void }) {
       className="grid grid-cols-4 gap-x-[calc(var(--u)*40)] px-[calc(var(--u)*96)] pb-[calc(var(--u)*40)] pt-[calc(var(--u)*130)]"
     >
       {groups.map((g) => {
-        const Icon = MAIN_ICONS[g.name] ?? ScrollText;
+        const Icon = MAIN_ICONS[g.name] ?? TorahIcon;
         const thumb = THUMBS[g.name];
         return (
           <div key={g.href} className="min-w-0">

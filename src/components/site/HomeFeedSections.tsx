@@ -1,4 +1,5 @@
-import { ArrowLeft, GraduationCap, Hospital, ScrollText, User, Users } from "lucide-react";
+import { ArrowLeft, GraduationCap, Hospital, User, Users } from "lucide-react";
+import { TorahIcon } from "./TorahIcon";
 import { useState } from "react";
 import {
   DEMO_NEWS,
@@ -40,7 +41,7 @@ export function MoreArrow({ className = "" }: { className?: string }) {
 const CHIP = {
   education: { Icon: GraduationCap, color: "#F37021" },
   health: { Icon: Hospital, color: "#8AC640" },
-  tradition: { Icon: ScrollText, color: "#E2B600" },
+  tradition: { Icon: TorahIcon, color: "#E2B600" },
   welfare: { Icon: Users, color: "#C41D24" },
 } as const;
 
