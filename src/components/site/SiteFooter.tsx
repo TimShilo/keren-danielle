@@ -51,8 +51,7 @@ function FooterActivities() {
   const groups = q.data ?? [];
   return (
     <nav aria-label="פעילות" className="col-span-2 lg:col-span-1">
-      <h2 className="text-[16px] font-bold leading-[1.3]">פעילות</h2>
-      <div className="mt-6 grid gap-x-5 gap-y-7 grid-cols-2 lg:mt-[calc(var(--u)*26)] lg:grid-cols-4 lg:gap-x-[calc(var(--u)*28)]">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-4 lg:gap-x-[calc(var(--u)*28)]">
         {groups.map((g) => {
           const Icon = MAIN_ICONS[g.name] ?? TorahIcon;
           return (
