@@ -3,7 +3,7 @@ import { activityPageQuery } from "@/lib/activities";
 import { loadGsap } from "@/lib/gsap";
 import { ArrowLeft, GraduationCap, Hospital, ScrollText, Users, type LucideIcon } from "lucide-react";
 
-const ICONS = { health: Hospital, education: GraduationCap, society: ScrollText, judaism: Users } as const;
+const ICONS = { health: Hospital, education: GraduationCap, society: Users, judaism: ScrollText } as const;
 
 export interface PanelItem {
   key: string;
@@ -38,16 +38,16 @@ const PANELS: PanelItem[] = [
     key: "society",
     title: "חברה ורווחה",
     text: "תמיכה במיזמי רווחה וקהילה, סיוע לנזקקים ולנערות בסיכון, וחיזוק החוסן החברתי.",
-    href: "/activities/%D7%A8%D7%95%D7%95%D7%97%D7%94-%D7%95%D7%A7%D7%94%D7%99%D7%9C%D7%94",
-    img: "/images/home/activities/society.webp",
+    href: "/activities/%D7%9E%D7%A1%D7%95%D7%A8%D7%AA-%D7%95%D7%97%D7%91%D7%A8%D7%94",
+    img: "/images/home/activities/judaism.webp",
+    posOpen: "50% 0%",
   },
   {
     key: "judaism",
     title: "יהדות",
     text: "העמקת הלימוד והמסורת: ערבי לימוד, שיעורים ומיזמים ברוח תורתה של דניאלי.",
-    href: "/activities/%D7%9E%D7%A1%D7%95%D7%A8%D7%AA-%D7%95%D7%97%D7%91%D7%A8%D7%94",
-    img: "/images/home/activities/judaism.webp",
-    posOpen: "50% 0%",
+    href: "/activities/%D7%A8%D7%95%D7%95%D7%97%D7%94-%D7%95%D7%A7%D7%94%D7%99%D7%9C%D7%94",
+    img: "/images/home/activities/society.webp",
   },
 ];
 

@@ -44,8 +44,8 @@ export const DEMO_PRESS: PressCardData[] = [
 export const ICONS: Record<string, NewsCardData["icon"]> = {
   "בריאות ורפואה": "health",
   "חינוך ולמידה": "education",
-  "מסורת וחברה": "tradition",
-  "רווחה וקהילה": "welfare",
+  "יהדות": "tradition",
+  "חברה ורווחה": "welfare",
   "רווחה וכלכלה": "welfare",
 };
 

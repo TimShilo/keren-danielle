@@ -6,8 +6,8 @@ import { ScrollText } from "lucide-react";
 const THUMBS: Record<string, string> = {
   "בריאות ורפואה": "/images/home/activities/cat-health.webp",
   "חינוך ולמידה": "/images/home/activities/cat-education.webp",
-  "רווחה וקהילה": "/images/home/activities/cat-society.webp",
-  "מסורת וחברה": "/images/home/activities/cat-judaism.webp",
+  "יהדות": "/images/home/activities/cat-society.webp",
+  "חברה ורווחה": "/images/home/activities/cat-judaism.webp",
 };
 
 /** "פעילויות" mega menu: four columns, each with the main activity (photo, icon) and its sub-activities. */

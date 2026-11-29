@@ -59,15 +59,15 @@ export const SUB_PHOTO_POS_OPEN: Record<string, string> = {
 export const MAIN_ICONS: Record<string, LucideIcon> = {
   "בריאות ורפואה": Hospital,
   "חינוך ולמידה": GraduationCap,
-  "רווחה וקהילה": Users,
-  "מסורת וחברה": ScrollText,
+  "חברה ורווחה": Users,
+  "יהדות": ScrollText,
 };
 
 const BY_NAME: Record<string, { img: string; Icon: LucideIcon }> = {
   "בריאות ורפואה": { img: "/images/home/activities/cat-health.webp", Icon: Hospital },
   "חינוך ולמידה": { img: "/images/home/activities/cat-education.webp", Icon: GraduationCap },
-  "רווחה וקהילה": { img: "/images/home/activities/cat-society.webp", Icon: Users },
-  "מסורת וחברה": { img: "/images/home/activities/cat-judaism.webp", Icon: ScrollText },
+  "יהדות": { img: "/images/home/activities/cat-society.webp", Icon: ScrollText },
+  "חברה ורווחה": { img: "/images/home/activities/cat-judaism.webp", Icon: Users },
 };
 
 /**
