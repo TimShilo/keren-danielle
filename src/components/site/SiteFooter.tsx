@@ -5,6 +5,7 @@ import { QuoteCarousel } from "./QuoteCarousel";
 const COLUMNS = [
   {
     title: "פעילות",
+    wide: false,
     links: [
       { label: "בריאות ורפואה", href: "/activities/%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA-%D7%95%D7%A8%D7%A4%D7%95%D7%90%D7%94" },
       { label: "חינוך ולמידה", href: "/activities/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%95%D7%9C%D7%9E%D7%99%D7%93%D7%94" },
@@ -14,21 +15,17 @@ const COLUMNS = [
   },
   {
     title: "מפת האתר",
+    // the same pages, in the same order, as the header menu ("עוד..." items last)
+    wide: true,
     links: [
-      { label: "בית", href: "/" },
       { label: "אודות", href: "/about" },
-      { label: 'על דניאלי ע"ה', href: "/danielle" },
-      { label: "קרן דניאלי", href: "/about/foundation" },
-      { label: "פרס דניאלי", href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99" },
       { label: "פעילויות", href: "/activities" },
-    ],
-  },
-  {
-    title: "עוד",
-    links: [
-      { label: "ראו אור", href: "/published" },
+      { label: "פרס דניאלי", href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99" },
+      { label: "כתבו עלינו", href: "/press" },
       { label: "אירועים", href: "/events" },
       { label: "צור קשר", href: "/contact" },
+      { label: "ראו אור", href: "/published" },
+      { label: "חדשות ועדכונים", href: "/news" },
     ],
   },
 ];
@@ -67,11 +64,11 @@ export function SiteFooter() {
         <div className="pt-[54px] lg:pt-[calc(var(--u)*54)]"></div>
         <div className="mx-auto grid grid-cols-2 gap-x-6 gap-y-12 lg:h-[calc(var(--u)*350)] lg:max-w-none lg:grid-cols-[446fr_488fr_424fr_562fr] lg:gap-x-0">
           {COLUMNS.map((c) => (
-            <nav key={c.title} aria-label={c.title}>
+            <nav key={c.title} aria-label={c.title} className={c.wide ? "col-span-2 lg:col-span-2" : ""}>
               <h2 className="text-[16px] font-bold leading-[1.3]">{c.title}</h2>
-              <ul className="mt-6 space-y-2 lg:mt-[calc(var(--u)*26)] lg:space-y-[calc(var(--u)*7)]">
+              <ul className={`mt-6 lg:mt-[calc(var(--u)*26)] ${c.wide ? "columns-2 gap-x-6 lg:gap-x-0" : ""}`}>
                 {c.links.map((l) => (
-                  <li key={l.label}>
+                  <li key={l.label} className="break-inside-avoid pb-2 lg:pb-[calc(var(--u)*7)]">
                     <a href={l.href} className="inline-block text-[16px] leading-[1.5] underline-offset-4 hover:underline">
                       {l.label}
                     </a>

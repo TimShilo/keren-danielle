@@ -9,11 +9,11 @@ type PanelKey = "about" | "activities" | "more";
 const NAV: { label: string; href: string; panel?: PanelKey }[] = [
   { label: "אודות", href: "/about", panel: "about" },
   { label: "פעילויות", href: "/activities", panel: "activities" },
-  { label: "עוד", href: "#", panel: "more" },
   { label: "פרס דניאלי", href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99" },
   { label: "כתבו עלינו", href: "/press" },
+  { label: "אירועים", href: "/events" },
   { label: "צור קשר", href: "/contact" },
-  { label: "חדשות ועדכונים", href: "/news" },
+  { label: "עוד...", href: "#", panel: "more" },
   { label: "EN", href: "/en" },
 ];
 
@@ -236,8 +236,8 @@ export function SiteHeader() {
           <a href="/published" className={`border-b border-navy/10 py-3 ${isActive("/published") ? "text-[#b89400]" : ""}`}>
             ראו אור
           </a>
-          <a href="/events" className={`border-b border-navy/10 py-3 last:border-0 ${isActive("/events") ? "text-[#b89400]" : ""}`}>
-            אירועים
+          <a href="/news" className={`border-b border-navy/10 py-3 last:border-0 ${isActive("/news") ? "text-[#b89400]" : ""}`}>
+            חדשות ועדכונים
           </a>
         </nav>
       )}
