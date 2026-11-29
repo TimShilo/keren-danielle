@@ -448,3 +448,14 @@
 .bg-video[data-ready] video {
   opacity: var(--bv-opacity, 0.73);
 }
+
+/* English site: the page is built from Hebrew text and translated right after hydration; hide that moment (max 2.5s). */
+html[data-i18n-pending] body {
+  opacity: 0;
+  animation: i18n-reveal 0s 2.5s forwards;
+}
+@keyframes i18n-reveal {
+  to {
+    opacity: 1;
+  }
+}

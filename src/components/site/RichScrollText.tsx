@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { loadGsap } from "@/lib/gsap";
+import { translateHtml, useLang } from "@/lib/i18n";
 
 const LATIN = /^[A-Za-z0-9@#&+._:/%'"’,\-–—()]+$/;
 
@@ -16,7 +17,7 @@ function splitWords(root: HTMLElement) {
       }
       const w = document.createElement("span");
       w.className = "word-unit";
-      if (LATIN.test(part)) {
+      if (!document.documentElement.lang.startsWith("en") && LATIN.test(part)) {
         const inner = document.createElement("span");
         inner.className = "ltr-unit";
         inner.textContent = part;
@@ -43,7 +44,7 @@ function splitWords(root: HTMLElement) {
  * as the block scrolls through the screen (scrubbed), same effect as ScrollText.
  */
 export function RichScrollText({
-  html,
+  html: htmlProp,
   className = "",
   start = "top 80%",
   end = "bottom 70%",
@@ -54,6 +55,8 @@ export function RichScrollText({
   end?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const lang = useLang();
+  const html = translateHtml(htmlProp, lang);
 
   useEffect(() => {
     const el = ref.current;

@@ -26,7 +26,7 @@ export function MegaMenu({ onNavigate }: { onNavigate?: () => void }) {
   const groups = q.data ?? [];
   return (
     <div
-      dir="rtl"
+     
       className="grid grid-cols-4 gap-x-[calc(var(--u)*40)] px-[calc(var(--u)*96)] pb-[calc(var(--u)*40)] pt-[calc(var(--u)*130)]"
     >
       {groups.map((g) => {

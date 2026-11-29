@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLang } from "@/lib/i18n";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { EnterFromCorner } from "./EnterFromCorner";
 import { FoldHeading } from "./FoldHeading";
@@ -26,6 +27,7 @@ export function Eyebrow({ children, className = "" }: { children: string; classN
 
 export function HomeHero() {
   const [filmOpen, setFilmOpen] = useState(false);
+  const en = useLang() === "en";
 
   // Chain the three title lines so letters keep unfolding one after another.
   let offset = 0.35;
@@ -60,16 +62,16 @@ export function HomeHero() {
       />
 
       {/* Text column (right side) */}
-      <div className="relative z-20 order-1 px-[5%] pt-28 lg:absolute lg:inset-auto lg:right-[5%] lg:top-[calc(var(--u)*284)] lg:w-[calc(var(--u)*560)] lg:p-0">
+      <div className={`relative z-20 order-1 px-[5%] pt-28 lg:absolute lg:inset-auto lg:right-[5%] lg:top-[calc(var(--u)*284)] lg:p-0 ${en ? "lg:w-[calc(var(--u)*640)]" : "lg:w-[calc(var(--u)*560)]"}`}>
         <Eyebrow className="lg:text-[calc(var(--u)*24)]">קרן דניאלי</Eyebrow>
-        <h1 className="mt-6 text-[clamp(64px,19vw,112px)] font-extrabold leading-[0.8] lg:mt-[calc(var(--u)*30)] lg:text-[calc(var(--u)*128)]">
+        <h1 className={`mt-6 text-[clamp(64px,19vw,112px)] font-extrabold leading-[0.8] lg:mt-[calc(var(--u)*30)] ${en ? "lg:text-[calc(var(--u)*104)]" : "lg:text-[calc(var(--u)*128)]"}`}>
           {lines.map((l) => (
             <span key={l.t} className="block">
               <FoldHeading text={l.t} trigger="mount" delay={l.d} />
             </span>
           ))}
         </h1>
-        <div className="mt-10 max-w-[480px] text-lg leading-[1.3] lg:mt-[calc(var(--u)*31)] lg:w-[calc(var(--u)*477)] lg:max-w-none lg:text-[calc(var(--u)*20)]">
+        <div className={`mt-10 max-w-[480px] text-lg leading-[1.3] lg:mt-[calc(var(--u)*31)] lg:max-w-none ${en ? "lg:w-[calc(var(--u)*600)] lg:text-[calc(var(--u)*19)]" : "lg:w-[calc(var(--u)*477)] lg:text-[calc(var(--u)*20)]"}`}>
           {INTRO.map((t, i) => (
             <ScrollText key={i} as="p" text={t} mode="mount" delay={1.0 + i * 0.5} />
           ))}
@@ -78,14 +80,14 @@ export function HomeHero() {
           <FxButton
             href="/about"
             variant="yellow"
-            className="h-[50px] text-xl lg:h-[calc(var(--u)*50)] lg:w-[calc(var(--u)*179)] lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none lg:[&_.fx-label]:px-0"
+            className={`h-[50px] text-xl lg:h-[calc(var(--u)*50)] ${en ? "lg:min-w-[calc(var(--u)*179)] lg:[&_.fx-label]:px-[calc(var(--u)*24)]" : "lg:w-[calc(var(--u)*179)] lg:[&_.fx-label]:px-0"} lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none`}
           >
             אודות הקרן ←
           </FxButton>
           <FxButton
             href="/danielle"
             variant="outline"
-            className="h-[50px] text-xl lg:h-[calc(var(--u)*50)] lg:w-[calc(var(--u)*222)] lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none lg:[&_.fx-label]:px-0"
+            className={`h-[50px] text-xl lg:h-[calc(var(--u)*50)] ${en ? "lg:min-w-[calc(var(--u)*222)] lg:[&_.fx-label]:px-[calc(var(--u)*24)]" : "lg:w-[calc(var(--u)*222)] lg:[&_.fx-label]:px-0"} lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none`}
           >
             הסיפור של דניאלי ←
           </FxButton>
@@ -97,7 +99,7 @@ export function HomeHero() {
         src="/images/home/black-bird.svg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute z-20 hidden lg:block lg:left-[calc(var(--u)*1262)] lg:top-[calc(var(--u)*470)] lg:w-[calc(var(--u)*102)]"
+        className={`pointer-events-none absolute z-20 hidden lg:block lg:top-[calc(var(--u)*470)] lg:w-[calc(var(--u)*102)] ${en ? "lg:left-[calc(var(--u)*1060)]" : "lg:left-[calc(var(--u)*1262)]"}`}
       />
 
       {/* One continuous navy shape (corner + wave): no seam where the two curves used to meet */}

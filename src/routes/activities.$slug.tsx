@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { MainActivityView, SubActivityView } from "@/components/site/ActivityView";
 import { PageHero } from "@/components/site/PageHero";
 import { SiteShell } from "@/components/site/SiteShell";
-import { useActivityPage } from "@/lib/activities";
+import { localizeActivity, useActivityPage } from "@/lib/activities";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/activities/$slug")({
   head: ({ params }) => ({
@@ -25,7 +26,9 @@ function PageSkeleton({ slug }: { slug: string }) {
 
 function ActivityRoute() {
   const { slug } = Route.useParams();
-  const q = useActivityPage(slug);
+  const q0 = useActivityPage(slug);
+  const lang = useLang();
+  const q = { ...q0, data: q0.data ? localizeActivity(q0.data, slug, lang) : q0.data };
   return (
     <SiteShell>
       {q.isLoading ? (

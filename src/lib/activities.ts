@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { mediaUrl } from "@/lib/media";
 import type { Category } from "@/lib/content";
+import { ACTIVITIES_EN } from "@/i18n/activities-en";
 import { ICONS, strip, ytId, type NewsCardData, type VideoCardData } from "@/lib/home-feed";
 
 export interface ActivityLink {
@@ -240,6 +241,24 @@ export const activityPageQuery = (slug: string) => ({
   staleTime: 5 * 60_000,
   queryFn: () => fetchActivityPage(slug),
 });
+
+/** English version of an activity page: titles, intro and "more" text come from the English file; posts, photos and videos stay as they are. */
+export function localizeActivity(page: ActivityPage, slug: string, lang: "he" | "en"): ActivityPage {
+  if (lang !== "en") return page;
+  if (page.kind === "main") return page; // names are translated by the dictionary
+  const en = ACTIVITIES_EN[decodeURIComponent(slug)];
+  if (!en) return page;
+  return {
+    ...page,
+    title: en.title,
+    sectionTitle: en.section,
+    handwritingTitle: en.handwriting,
+    bodyHtml: en.body,
+    excerpt: "",
+    sub: { name: en.title },
+    more: page.more ? { ...page.more, title: en.moreTitle ?? page.more.title, html: en.moreHtml ?? page.more.html } : page.more,
+  };
+}
 
 export function useActivityPage(slug: string) {
   return useQuery(activityPageQuery(slug));

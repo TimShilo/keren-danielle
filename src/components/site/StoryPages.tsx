@@ -62,7 +62,7 @@ function ItemDialog({ item, onClose }: { item: ListItem | null; onClose: () => v
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 cursor-pointer bg-navy/85 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          dir="rtl"
+         
           aria-describedby={undefined}
           className="site-theme fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[92vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[25px] bg-white p-6 text-navy shadow-2xl outline-none lg:p-10"
         >
@@ -224,7 +224,7 @@ function StackPager({ total, current, controls }: { total: number; current: numb
   const two = (n: number) => String(n).padStart(2, "0");
   const btn = "grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-[linear-gradient(to_bottom,#082944_26%,#0c448a_95%)] text-white transition-transform duration-200 hover:scale-110 lg:size-[calc(var(--u)*64)] lg:min-h-12 lg:min-w-12";
   return (
-    <div className="relative z-10 mx-auto mt-24 flex w-full max-w-[640px] items-center justify-between gap-4 px-2 lg:mt-[calc(var(--u)*110)]" dir="rtl">
+    <div className="relative z-10 mx-auto mt-24 flex w-full max-w-[640px] items-center justify-between gap-4 px-2 lg:mt-[calc(var(--u)*110)]">
       <button type="button" aria-label="התמונה הבאה" onClick={() => controls.current?.next()} className={btn}>
         <ChevronRight className="size-5" />
       </button>

@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "../lib/auth";
+import { useLang } from "../lib/i18n";
+import { EnglishLayer } from "../components/site/EnglishLayer";
 
 function NotFoundComponent() {
   return (
@@ -106,8 +108,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useLang();
   return (
-    <html lang="he" dir="rtl">
+    <html lang={lang} dir={lang === "en" ? "ltr" : "rtl"} {...(lang === "en" ? { "data-i18n-pending": "" } : {})}>
       <head>
         <HeadContent />
       </head>
@@ -127,6 +130,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AuthProvider>
         <Outlet />
+        <EnglishLayer />
       </AuthProvider>
     </QueryClientProvider>
   );

@@ -1,3 +1,4 @@
+import { translate, useLang, type Lang } from "@/lib/i18n";
 import { ArrowLeft, CircleAlert, Facebook, Mail, Phone } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -238,7 +239,11 @@ export function DanielleView() {
 /* ───────────── קרן דניאלי ───────────── */
 const MEMBERS = ["ר' משה זוננפלד", 'פרופ\' יעקב דולינגר ז"ל', 'עו"ד זלי יפה', "הרב אלימלך פירר", "זאב נתן יפה", "דני זוננפלד", "אלברטו אדלמן", "דניאל אשר"];
 
+/** First letter of a member's name (skipping titles), in the language of the page. */
+const initial = (name: string, lang: Lang) => translate(name, lang).replace(/^(Rabbi|Prof\.|ר'|פרופ'|עו"ד|הרב)\s+/, "").slice(0, 1);
+
 export function FoundationView() {
+  const lang = useLang();
   return (
     <>
       <PageHero title="קרן דניאלי" crumbs={[HOME, ABOUT, { label: "קרן דניאלי" }]} />
@@ -339,7 +344,7 @@ export function FoundationView() {
                       className={`flex flex-col items-center rounded-[25px] bg-white p-6 text-center text-navy transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[4px_12px_22px_rgba(0,0,0,0.25)] ${CARD}`}
                     >
                       <span aria-hidden className="grid size-28 place-items-center rounded-full bg-brand-yellow text-5xl font-bold">
-                        {m.replace(/^(ר'|פרופ'|עו"ד|הרב)\s+/, "").slice(0, 1)}
+                        {initial(m, lang)}
                       </span>
                       <h3 className="mt-4 text-[22px] font-bold leading-[1.2]">{m}</h3>
                     </li>
@@ -532,7 +537,7 @@ function ContactForm() {
           <input
             name="email"
             type="email"
-            dir="rtl"
+           
             value={v.email}
             onChange={(e) => setV({ ...v, email: e.target.value })}
             placeholder="אימייל"

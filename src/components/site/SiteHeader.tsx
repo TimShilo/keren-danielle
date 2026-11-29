@@ -1,12 +1,13 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useMegaMenu } from "@/lib/activities";
+import { useLang } from "@/lib/i18n";
 import { ABOUT_GROUPS, MORE_GROUPS, PanelMenu } from "./AboutMenu";
 import { MegaMenu } from "./MegaMenu";
 import { FxIconButton } from "./FxButton";
 
 type PanelKey = "about" | "activities" | "more";
-const NAV: { label: string; href: string; panel?: PanelKey }[] = [
+const NAV: { label: string; href: string; panel?: PanelKey; noLang?: boolean }[] = [
   { label: "אודות", href: "/about", panel: "about" },
   { label: "פעילויות", href: "/activities", panel: "activities" },
   { label: "פרס דניאלי", href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99" },
@@ -27,6 +28,9 @@ export function SiteHeader() {
   const [dark, setDark] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const lang = useLang();
+  // the language switch is the last item: "EN" on the Hebrew site (same page in English), "עב" on the English one
+  const nav = NAV.map((n) => (n.label === "EN" ? { ...n, label: lang === "en" ? "עב" : "EN", href: lang === "en" ? path : `/en${path === "/" ? "" : path}`, noLang: true } : n));
   useMegaMenu(); // warm the menu data
 
   const openPanel = (k: PanelKey) => {
@@ -158,10 +162,11 @@ export function SiteHeader() {
           aria-label="תפריט ראשי"
           className="order-2 hidden flex-1 items-center justify-start gap-[calc(var(--u)*50)] ps-[calc(var(--u)*189)] text-[calc(var(--u)*24)] leading-[1.3] lg:flex"
         >
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <a
               key={n.label}
               href={n.href}
+              {...(n.noLang ? { "data-no-lang": "" } : {})}
               onPointerEnter={n.panel ? () => openPanel(n.panel as PanelKey) : closeMega}
               onFocus={n.panel ? () => openPanel(n.panel as PanelKey) : undefined}
               aria-haspopup={n.panel ? "true" : undefined}
@@ -206,7 +211,7 @@ export function SiteHeader() {
           aria-label="תפריט נייד"
           className="mt-2 flex flex-col rounded-3xl border border-white/70 bg-white/60 px-6 py-3 text-xl shadow-lg backdrop-blur-xl lg:hidden"
         >
-          {NAV.map((n) =>
+          {nav.map((n) =>
             n.panel === "about" ? (
               <div key={n.label} className="border-b border-navy/10 py-1">
                 <a href={n.href} className={`block py-2 ${isActive(n.href) ? "text-[#b89400]" : ""}`}>
@@ -243,7 +248,7 @@ export function SiteHeader() {
                 ))}
               </div>
             ) : n.panel === "more" ? null : (
-              <a key={n.label} href={n.href} className={`border-b border-navy/10 py-3 last:border-0 ${isActive(n.href) ? "text-[#b89400]" : ""}`}>
+              <a key={n.label} href={n.href} {...(n.noLang ? { "data-no-lang": "" } : {})} className={`border-b border-navy/10 py-3 last:border-0 ${isActive(n.href) ? "text-[#b89400]" : ""}`}>
                 {n.label}
               </a>
             ),

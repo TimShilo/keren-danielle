@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { loadGsap } from "@/lib/gsap";
+import { useT } from "@/lib/i18n";
 
 /**
  * Headline reveal: every letter "unfolds" from the top like a sheet of paper.
@@ -21,7 +22,7 @@ const CREASE = 0.55;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 export function FoldHeading({
-  text,
+  text: textProp,
   trigger = "scroll",
   delay = 0,
   stagger = 0.05,
@@ -30,6 +31,7 @@ export function FoldHeading({
   style,
 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
+  const text = useT()(textProp);
 
   const words = useMemo(
     () =>

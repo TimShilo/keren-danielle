@@ -17,6 +17,7 @@ import { NewsCard, VideoCard } from "./HomeFeedSections";
 import { PageHero } from "./PageHero";
 import { RevealStripes } from "./RevealStripes";
 import { RichScrollText } from "./RichScrollText";
+import { useT } from "@/lib/i18n";
 import { PageSections, TONES, type Tone } from "./PageSections";
 import { Eyebrow } from "./HomeHero";
 import { CurvedGallery } from "./CurvedGallery";
@@ -56,13 +57,14 @@ function GalleryCard({ g, pageTitle }: { g: GalleryItem; pageTitle: string }) {
 }
 
 function TeamCard({ m }: { m: TeamMember }) {
+  const t = useT();
   return (
     <li className={`flex flex-col items-center rounded-[25px] bg-white p-6 text-center text-navy transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[4px_12px_22px_rgba(0,0,0,0.25)] ${CARD}`}>
       {m.image ? (
         <img src={m.image} alt="" loading="lazy" className="size-32 rounded-full object-cover" />
       ) : (
         <span aria-hidden className="grid size-32 place-items-center rounded-full bg-brand-yellow text-5xl font-bold">
-          {m.name.slice(0, 1)}
+          {t(m.name).replace(/^(Rabbi|Prof\.|Dr\.)\s+/, "").slice(0, 1)}
         </span>
       )}
       <h3 className="mt-4 text-[24px] font-bold leading-[1.3]">{m.name}</h3>
@@ -74,6 +76,7 @@ function TeamCard({ m }: { m: TeamMember }) {
 type SectionKey = "more" | "gallery" | "video" | "team" | "news";
 
 export function SubActivityView({ page }: { page: SubActivityPage }) {
+  const t = useT();
   const [open, setOpen] = useState<VideoCardData | null>(null);
   const crumbs = [
     { label: "בית", href: "/" },
@@ -120,7 +123,7 @@ export function SubActivityView({ page }: { page: SubActivityPage }) {
         <div className="mt-6 lg:mt-[calc(var(--u)*30)]">
           <CurvedGallery
             label="גלריית תמונות"
-            photos={page.gallery.map((g) => ({ src: g.image, alt: g.title || page.title, caption: /^(למלא|לכתוב)/.test(g.caption.trim()) ? "" : g.caption }))}
+            photos={page.gallery.map((g) => ({ src: g.image, alt: t(g.title) || page.title, caption: /^(למלא|לכתוב)/.test(g.caption.trim()) ? "" : t(g.caption) }))}
             fallback={
               <LoopCarousel
                 label="גלריית תמונות"

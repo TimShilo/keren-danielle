@@ -1,5 +1,6 @@
 import { createElement, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { loadGsap } from "@/lib/gsap";
+import { useLang, useT } from "@/lib/i18n";
 
 /**
  * Running text that reveals word by word as the page scrolls
@@ -18,8 +19,10 @@ interface Props {
 
 const LATIN = /^[A-Za-z0-9@#&+._:/%'"’,\-–—()]+$/;
 
-export function ScrollText({ text, as = "p", className = "", start = "top 80%", end = "bottom 70%", mode = "scroll", delay = 0 }: Props) {
+export function ScrollText({ text: textProp, as = "p", className = "", start = "top 80%", end = "bottom 70%", mode = "scroll", delay = 0 }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const text = useT()(textProp);
+  const en = useLang() === "en";
 
   const words = useMemo(() => {
     const out: { text: string; ltr: boolean; endsWithLatin: boolean }[] = [];
@@ -29,7 +32,7 @@ export function ScrollText({ text, as = "p", className = "", start = "top 80%", 
         gap = part;
         continue;
       }
-      const ltr = LATIN.test(part);
+      const ltr = !en && LATIN.test(part);
       const last = out[out.length - 1];
       if (ltr && last?.ltr && last.endsWithLatin && gap) {
         last.text += gap + part;
@@ -40,7 +43,7 @@ export function ScrollText({ text, as = "p", className = "", start = "top 80%", 
       gap = "";
     }
     return out;
-  }, [text]);
+  }, [text, en]);
 
   useEffect(() => {
     const root = ref.current;

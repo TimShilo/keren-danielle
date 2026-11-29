@@ -19,7 +19,7 @@ export function VideoModal({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed cursor-pointer inset-0 z-50 bg-navy/90 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
         <DialogPrimitive.Content
-          dir="rtl"
+         
           aria-describedby={undefined}
           className="site-theme fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-5xl -translate-x-1/2 -translate-y-1/2 bg-transparent outline-none"
         >
