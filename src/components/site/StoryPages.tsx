@@ -5,7 +5,7 @@ import { useContentList, usePageItem, usePressArchive, type ListItem, type Press
 import { shortTitle } from "./PageHero";
 import type { VideoCardData } from "@/lib/home-feed";
 import { FoldHeading } from "./FoldHeading";
-import { trackPointer } from "./FxButton";
+import { FxButton, trackPointer } from "./FxButton";
 import { Eyebrow } from "./HomeHero";
 import { CandleFlame } from "./CandleFlame";
 import { CardStack, type StackControls } from "./CardStack";
@@ -390,8 +390,42 @@ export function SongsPage() {
 }
 
 /* ───────── הספר ───────── */
+const BOOKS = [
+  { code: "004444046841f27cf6b7b", lang: "בעברית", title: "דניאלי שלי", cover: null as string | null },
+  { code: "005420165fb40d93c2777", lang: "בפורטוגזית", title: "Minha Danielle", cover: "/images/pages/book-minha-cover.webp" },
+];
+
+function BookCard({ b }: { b: (typeof BOOKS)[number] }) {
+  return (
+    <div className="flex w-full max-w-[460px] flex-col items-center text-center">
+      <a
+        href={`https://www.calameo.com/read/${b.code}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`לקריאת הספר ${b.lang}`}
+        className="group/book relative block aspect-square w-full cursor-pointer overflow-hidden rounded-[10px] border-[10px] border-white bg-white shadow-[0_22px_45px_rgba(10,27,55,0.18),0_5px_14px_rgba(10,27,55,0.10)] transition-transform duration-300 hover:-translate-y-1.5"
+      >
+        {b.cover ? (
+          <img src={b.cover} alt={b.title} className="size-full object-cover" />
+        ) : (
+          <span className="grid size-full place-items-center bg-[linear-gradient(to_bottom,#082944_26%,#0c448a_95%)] px-6 text-white">
+            <span className="flex flex-col items-center gap-5">
+              <img src="/images/home/svg/logo-heart-light.svg" alt="" className="h-16 w-auto opacity-90" onError={(e) => (e.currentTarget.style.display = "none")} />
+              <span className="text-[44px] font-bold leading-none lg:text-[calc(var(--u)*56)]">{b.title}</span>
+              <span className="h-1 w-16 rounded-full bg-brand-yellow" />
+            </span>
+          </span>
+        )}
+      </a>
+      <h3 className="mt-7 text-[30px] font-bold leading-none text-navy lg:text-[calc(var(--u)*34)]">הספר {b.lang}</h3>
+      <FxButton href={`https://www.calameo.com/read/${b.code}`} target="_blank" rel="noopener noreferrer" variant="yellow" className="mt-6 h-[50px] text-xl lg:h-[calc(var(--u)*50)] lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none lg:[&_.fx-label]:px-[calc(var(--u)*34)]">
+        לקריאת הספר
+      </FxButton>
+    </div>
+  );
+}
+
 export function BookPage() {
-  const q = usePageItem("sefer-shel-danieli");
   return (
     <>
       <PageHero title="הספר – דניאלי שלי" crumbs={[HOME, ABOUT, DANIELLE, { label: "הספר – דניאלי שלי" }]} />
@@ -402,17 +436,14 @@ export function BookPage() {
             label: "הספר",
             tone: "glow",
             children: (
-              <div className="max-w-[1100px]">
-                <Eyebrow>{'על דניאלי ע"ה'}</Eyebrow>
-                <h2 className={H2}>
-                  <FoldHeading text="דניאלי שלי" />
-                </h2>
-                {q.data?.html ? (
-                  <RichScrollText className="rte-content mt-8 text-lg leading-[1.6] text-navy lg:mt-[calc(var(--u)*40)] lg:text-[calc(var(--u)*24)]" html={q.data.html} />
-                ) : (
-                  !q.isLoading && <p className="mt-8 text-xl">הספר יתווסף בקרוב.</p>
-                )}
-              </div>
+              <>
+                <Head eyebrow={'על דניאלי ע"ה'} title="דניאלי שלי" intro="הספר לזכרה של דניאלי – אפשר לקרוא אותו בעברית ובפורטוגזית. הקריאה נפתחת בלשונית חדשה." />
+                <div className="mt-12 flex flex-wrap items-start justify-center gap-12 lg:mt-[calc(var(--u)*70)] lg:gap-[calc(var(--u)*100)]">
+                  {BOOKS.map((b) => (
+                    <BookCard key={b.code} b={b} />
+                  ))}
+                </div>
+              </>
             ),
           },
           { key: "other", label: "עוד על דניאלי", tone: "dark", edge: "sag", children: <OtherPages current="/danielle/book" /> },
