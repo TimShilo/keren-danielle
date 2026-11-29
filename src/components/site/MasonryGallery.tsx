@@ -16,6 +16,7 @@ interface Placed {
 }
 
 const GAP = 16;
+const FRAME = 10; // white outline around every photo
 const colsFor = (w: number) => (w >= 1100 ? 4 : w >= 700 ? 3 : w >= 420 ? 2 : 1);
 
 /**
@@ -67,7 +68,7 @@ export function MasonryGallery({ photos, label }: { photos: MasonryPhoto[]; labe
     photos.forEach((p) => {
       let c = 0;
       for (let i = 1; i < cols; i++) if ((heights[i] ?? 0) < (heights[c] ?? 0)) c = i;
-      const h = Math.round(cw * (ratios[p.src] ?? 1));
+      const h = Math.round((cw - FRAME * 2) * (ratios[p.src] ?? 1)) + FRAME * 2;
       placed.push({ x: c * (cw + GAP), y: heights[c] ?? 0, w: cw, h });
       heights[c] = (heights[c] ?? 0) + h + GAP;
     });
@@ -177,7 +178,7 @@ export function MasonryGallery({ photos, label }: { photos: MasonryPhoto[]; labe
                 onPointerLeave={(e) => hover(e, false)}
                 onClick={() => setOpen(i)}
               >
-                <div className="size-full overflow-hidden rounded-[10px] bg-white shadow-[0_6px_18px_rgba(10,27,55,0.18)] will-change-transform">
+                <div className="size-full overflow-hidden rounded-[10px] border-[10px] border-white bg-white shadow-[0_6px_18px_rgba(10,27,55,0.18)] will-change-transform">
                   <img src={p.src} alt={p.alt ?? ""} loading="lazy" draggable={false} className="block size-full object-cover" />
                 </div>
               </div>

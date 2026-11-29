@@ -259,6 +259,9 @@ export function MomentsPage() {
     </>
   );
 }
+/** Scanned booklet pages shown on a brown "desk" with a pencil – not plain pictures, so they stay out of the gallery. */
+const CREATIONS_HIDDEN = ["e745d3bb8f", "fa403b183d", "b2e09df9f4", "59ca9823a3", "7128ed1062", "15d219434c", "c6d9f644c1", "97e424c02c", "58f43ed2a5", "cfb32da45c", "3820c020a8", "bc9a40ef4e", "c874911dc9"];
+
 export function CreationsPage() {
   const q = useContentList("creation");
   // every picture of every creation (the cover first, then the rest), each one once
@@ -266,7 +269,7 @@ export function CreationsPage() {
   const photos: { src: string; alt: string }[] = [];
   for (const it of q.data ?? []) {
     for (const src of [it.image, ...it.gallery.map((g) => g.src)]) {
-      if (src && !seen.has(src)) {
+      if (src && !seen.has(src) && !CREATIONS_HIDDEN.some((h) => src.includes(h))) {
         seen.add(src);
         photos.push({ src, alt: "יצירה של דניאלי" });
       }
