@@ -217,7 +217,7 @@ export function FriendsPage() {
     </>
   );
 }
-const MOMENT_PHOTOS = [7, 1, 20, 14, 19, 22, 8, 12, 21, 16, 3, 23, 15, 10, 13, 24, 17, 2, 9, 18, 5, 4, 11, 6].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
+const MOMENT_PHOTOS = [7, 1, 20, 14, 19, 22, 8, 12, 21, 16, 3, 23, 15, 10, 13, 24, 17, 2, 9, 18, 5, 4, 11, 6, ...Array.from({ length: 120 }, (_, i) => 25 + i)].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
 
 /** Pager under the stack: arrows, "03 / 19" and a row of dashes (the current one yellow). */
 function StackPager({ total, current, controls }: { total: number; current: number; controls: React.MutableRefObject<StackControls | null> }) {
@@ -232,6 +232,25 @@ function StackPager({ total, current, controls }: { total: number; current: numb
         <span className="text-lg font-bold tabular-nums text-navy" dir="ltr">
           {two(current + 1)} / {two(total)}
         </span>
+        {total > 30 ? (
+          <div
+            role="slider"
+            aria-label="מעבר בין התמונות"
+            aria-valuemin={1}
+            aria-valuemax={total}
+            aria-valuenow={current + 1}
+            tabIndex={0}
+            className="relative h-4 w-[min(360px,60vw)] cursor-pointer"
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              const f = Math.min(1, Math.max(0, (r.right - e.clientX) / r.width)); // RTL: starts on the right
+              controls.current?.goTo(Math.min(total - 1, Math.floor(f * total)));
+            }}
+          >
+            <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-navy/20" />
+            <span className="absolute right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-brand-yellow transition-[width] duration-300" style={{ width: `${((current + 1) / total) * 100}%` }} />
+          </div>
+        ) : (
         <div className="flex max-w-full flex-nowrap items-center justify-center gap-0.5" role="tablist" aria-label="מעבר בין התמונות">
           {Array.from({ length: total }, (_, i) => (
             <button
@@ -247,6 +266,7 @@ function StackPager({ total, current, controls }: { total: number; current: numb
             </button>
           ))}
         </div>
+        )}
       </div>
       <button type="button" aria-label="התמונה הקודמת" onClick={() => controls.current?.prev()} className={btn}>
         <ChevronLeft className="size-5" />
@@ -314,6 +334,8 @@ export function CreationsPage() {
       }
     }
   }
+  // drawings added from the family's folder (not stored in the database)
+  for (const n of [1, 2]) photos.push({ src: `/images/creations/extra-${n}.webp`, alt: "איור של דניאלי" });
   return (
     <>
       <PageHero title="יצירות של דניאלי" crumbs={[HOME, ABOUT, DANIELLE, { label: "יצירות של דניאלי" }]} />

@@ -64,7 +64,19 @@ export function CardStack({
       let queue = 0; // pending steps from the pager: >0 forward, <0 backward
       const idx = (c: HTMLElement | undefined) => Number(c?.dataset["card"] ?? 0);
 
+      // only the cards that are about to be seen get their picture (the stack can hold a hundred photos)
+      const ensure = (c: HTMLElement | undefined) => {
+        const im = c?.querySelector<HTMLImageElement>("img[data-src]");
+        if (im) {
+          im.src = im.dataset["src"] ?? "";
+          im.removeAttribute("data-src");
+        }
+      };
       const layout = () => {
+        order.forEach((c, i) => {
+          if (i < vis + 3) ensure(c);
+        });
+        ensure(order[order.length - 1]);
         const m = new Map<HTMLElement, gsap.TweenVars>();
         order.forEach((c, i) => {
           if (i === 0) m.set(c, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1, zIndex: 100 });
@@ -149,6 +161,17 @@ export function CardStack({
             const diff = (((target - idx(order[0])) % n) + n) % n;
             if (!diff) return;
             const steps = diff <= n / 2 ? diff : diff - n;
+            if (Math.abs(steps) > 3 && !busy) {
+              // far jump (slider): rearrange at once instead of flipping through every photo
+              stop();
+              const k = ((steps % n) + n) % n;
+              order = order.slice(k).concat(order.slice(0, k));
+              onChangeRef.current?.(idx(order[0]));
+              const t2 = layout();
+              order.forEach((c) => gsap.set(c, t2.get(c) ?? {}));
+              plan();
+              return;
+            }
             const dir = steps > 0 ? 1 : -1;
             queue += steps - dir;
             if (busy) queue += dir;
@@ -243,7 +266,7 @@ export function CardStack({
           data-card={i}
           className="invisible absolute left-1/2 top-1/2 m-0 size-full touch-pan-y overflow-hidden rounded-[3px] bg-white p-[5px] opacity-0 shadow-[0_22px_45px_rgba(10,27,55,0.16),0_5px_14px_rgba(10,27,55,0.10)] will-change-transform sm:p-[8px]"
         >
-          <img src={p.src} alt={p.alt} draggable={false} loading={i < 3 ? undefined : "lazy"} className="pointer-events-none block size-full select-none object-cover" />
+          <img {...(photos.length > 12 ? { "data-src": p.src } : { src: p.src, loading: i < 3 ? undefined : "lazy" })} alt={p.alt} draggable={false} className="pointer-events-none block size-full select-none object-cover" />
         </div>
       ))}
     </div>
