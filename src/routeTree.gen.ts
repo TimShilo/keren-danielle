@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as PrizeRouteImport } from './routes/prize'
 import { Route as PublishedRouteImport } from './routes/published'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
 import { Route as AboutCertificatesRouteImport } from './routes/about.certificates'
@@ -33,6 +34,7 @@ import { Route as DanielleBookRouteImport } from './routes/danielle.book'
 import { Route as DanielleCreationsRouteImport } from './routes/danielle.creations'
 import { Route as DanielleMomentsRouteImport } from './routes/danielle.moments'
 import { Route as DanielleSongsRouteImport } from './routes/danielle.songs'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as PressIndexRouteImport } from './routes/press.index'
 import { Route as PressSlugRouteImport } from './routes/press.$slug'
@@ -58,6 +60,11 @@ const ContactRoute = ContactRouteImport.update({
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrizeRoute = PrizeRouteImport.update({
+  id: '/prize',
+  path: '/prize',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublishedRoute = PublishedRouteImport.update({
@@ -160,6 +167,11 @@ const DanielleSongsRoute = DanielleSongsRouteImport.update({
   path: '/danielle/songs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsSlugRoute = NewsSlugRouteImport.update({
   id: '/news/$slug',
   path: '/news/$slug',
@@ -196,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/prize': typeof PrizeRoute
   '/published': typeof PublishedRoute
   '/about/certificates': typeof AboutCertificatesRoute
   '/about/foundation': typeof AboutFoundationRoute
@@ -218,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/activities/': typeof ActivitiesIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/danielle/': typeof DanielleIndexRoute
+  '/news/': typeof NewsIndexRoute
   '/press/': typeof PressIndexRoute
   '/admin/content/$type': typeof AdminContentTypeRoute
   '/danielle/friends/$slug': typeof DanielleFriendsSlugRoute
@@ -227,6 +241,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/prize': typeof PrizeRoute
   '/published': typeof PublishedRoute
   '/about/certificates': typeof AboutCertificatesRoute
   '/about/foundation': typeof AboutFoundationRoute
@@ -249,6 +264,7 @@ export interface FileRoutesByTo {
   '/activities': typeof ActivitiesIndexRoute
   '/admin': typeof AdminIndexRoute
   '/danielle': typeof DanielleIndexRoute
+  '/news': typeof NewsIndexRoute
   '/press': typeof PressIndexRoute
   '/admin/content/$type': typeof AdminContentTypeRoute
   '/danielle/friends/$slug': typeof DanielleFriendsSlugRoute
@@ -260,6 +276,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/prize': typeof PrizeRoute
   '/published': typeof PublishedRoute
   '/about/certificates': typeof AboutCertificatesRoute
   '/about/foundation': typeof AboutFoundationRoute
@@ -282,6 +299,7 @@ export interface FileRoutesById {
   '/activities/': typeof ActivitiesIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/danielle/': typeof DanielleIndexRoute
+  '/news/': typeof NewsIndexRoute
   '/press/': typeof PressIndexRoute
   '/admin/content/$type': typeof AdminContentTypeRoute
   '/danielle/friends/$slug': typeof DanielleFriendsSlugRoute
@@ -294,6 +312,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/events'
+    | '/prize'
     | '/published'
     | '/about/certificates'
     | '/about/foundation'
@@ -316,6 +335,7 @@ export interface FileRouteTypes {
     | '/activities/'
     | '/admin/'
     | '/danielle/'
+    | '/news/'
     | '/press/'
     | '/admin/content/$type'
     | '/danielle/friends/$slug'
@@ -325,6 +345,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/events'
+    | '/prize'
     | '/published'
     | '/about/certificates'
     | '/about/foundation'
@@ -347,6 +368,7 @@ export interface FileRouteTypes {
     | '/activities'
     | '/admin'
     | '/danielle'
+    | '/news'
     | '/press'
     | '/admin/content/$type'
     | '/danielle/friends/$slug'
@@ -357,6 +379,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/events'
+    | '/prize'
     | '/published'
     | '/about/certificates'
     | '/about/foundation'
@@ -379,6 +402,7 @@ export interface FileRouteTypes {
     | '/activities/'
     | '/admin/'
     | '/danielle/'
+    | '/news/'
     | '/press/'
     | '/admin/content/$type'
     | '/danielle/friends/$slug'
@@ -390,6 +414,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
+  PrizeRoute: typeof PrizeRoute
   PublishedRoute: typeof PublishedRoute
   AboutCertificatesRoute: typeof AboutCertificatesRoute
   AboutFoundationRoute: typeof AboutFoundationRoute
@@ -405,6 +430,7 @@ export interface RootRouteChildren {
   AboutIndexRoute: typeof AboutIndexRoute
   ActivitiesIndexRoute: typeof ActivitiesIndexRoute
   DanielleIndexRoute: typeof DanielleIndexRoute
+  NewsIndexRoute: typeof NewsIndexRoute
   PressIndexRoute: typeof PressIndexRoute
   DanielleFriendsSlugRoute: typeof DanielleFriendsSlugRoute
   DanielleFriendsIndexRoute: typeof DanielleFriendsIndexRoute
@@ -438,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prize': {
+      id: '/prize'
+      path: '/prize'
+      fullPath: '/prize'
+      preLoaderRoute: typeof PrizeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/published': {
@@ -580,6 +613,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DanielleSongsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/news/$slug': {
       id: '/news/$slug'
       path: '/news/$slug'
@@ -654,6 +694,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
+  PrizeRoute: PrizeRoute,
   PublishedRoute: PublishedRoute,
   AboutCertificatesRoute: AboutCertificatesRoute,
   AboutFoundationRoute: AboutFoundationRoute,
@@ -669,6 +710,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutIndexRoute: AboutIndexRoute,
   ActivitiesIndexRoute: ActivitiesIndexRoute,
   DanielleIndexRoute: DanielleIndexRoute,
+  NewsIndexRoute: NewsIndexRoute,
   PressIndexRoute: PressIndexRoute,
   DanielleFriendsSlugRoute: DanielleFriendsSlugRoute,
   DanielleFriendsIndexRoute: DanielleFriendsIndexRoute,

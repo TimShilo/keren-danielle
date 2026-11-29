@@ -19,7 +19,7 @@ const COLUMNS = [
       { label: "אודות", href: "/about" },
       { label: 'על דניאלי ע"ה', href: "/danielle" },
       { label: "קרן דניאלי", href: "/about/foundation" },
-      { label: "פרס דניאלי", href: "/prize" },
+      { label: "פרס דניאלי", href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99" },
       { label: "פעילויות", href: "/activities" },
     ],
   },

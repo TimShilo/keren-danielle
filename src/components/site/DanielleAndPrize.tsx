@@ -29,7 +29,7 @@ export const HOME_CARDS: Card[] = [
     textTop: 172,
   },
   {
-    href: "/prize",
+    href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99",
     titleLines: ["פרס דניאלי", "לרפואה עם לב"],
     text: "הפרס בא להעריך ולהוקיר את האנושיות והשותפות האמיתית של הצוות הרפואי, עם המטופלים ובני משפחתם. ולהגביר את המודעות לחשיבות האהבה והאנושיות בשירותי הרפואה.",
     img: "/images/home/prize-award.webp",
