@@ -396,7 +396,15 @@ export function HonorView() {
                     )}
                   />
                 </div>
-                <RevealStripes src="/images/pages/honor-president.webp" alt="אות הנשיא – אוניברסיטת בר אילן" className="mx-auto w-full max-w-[560px] lg:max-w-none" />
+                <RevealStripes src="/images/pages/honor-president.webp" alt="אות הנשיא – אוניברסיטת בר אילן" className="mx-auto w-full max-w-[560px] lg:max-w-none">
+                  <img
+                    data-deco
+                    src="/images/home/svg/bracket-yellow.svg"
+                    alt=""
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-4 -right-4 hidden w-28 translate-x-3 translate-y-3 lg:block"
+                  />
+                </RevealStripes>
               </div>
             ),
           },
@@ -418,7 +426,15 @@ export function HonorView() {
                     )}
                   />
                 </div>
-                <RevealStripes src="/images/pages/honor-hadassah.webp" alt="אות החסד – מרכז רפואי הדסה" className="mx-auto w-full max-w-[560px] lg:max-w-none" />
+                <RevealStripes src="/images/pages/honor-hadassah.webp" alt="אות החסד – מרכז רפואי הדסה" className="mx-auto w-full max-w-[560px] lg:max-w-none">
+                  <img
+                    data-deco
+                    src="/images/home/svg/bracket-yellow.svg"
+                    alt=""
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-4 -right-4 hidden w-28 translate-x-3 translate-y-3 lg:block"
+                  />
+                </RevealStripes>
               </div>
             ),
           },
