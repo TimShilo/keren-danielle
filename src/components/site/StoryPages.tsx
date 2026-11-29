@@ -217,7 +217,7 @@ export function FriendsPage() {
     </>
   );
 }
-const MOMENT_PHOTOS = [7, 1, 14, 19, 8, 12, 16, 3, 15, 10, 13, 17, 2, 9, 18, 5, 4, 11, 6].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
+const MOMENT_PHOTOS = [7, 1, 20, 14, 19, 22, 8, 12, 21, 16, 3, 23, 15, 10, 13, 24, 17, 2, 9, 18, 5, 4, 11, 6].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
 
 /** Pager under the stack: arrows, "03 / 19" and a row of dashes (the current one yellow). */
 function StackPager({ total, current, controls }: { total: number; current: number; controls: React.MutableRefObject<StackControls | null> }) {
@@ -232,7 +232,7 @@ function StackPager({ total, current, controls }: { total: number; current: numb
         <span className="text-lg font-bold tabular-nums text-navy" dir="ltr">
           {two(current + 1)} / {two(total)}
         </span>
-        <div className="flex max-w-full flex-wrap items-center justify-center gap-1.5" role="tablist" aria-label="מעבר בין התמונות">
+        <div className="flex max-w-full flex-nowrap items-center justify-center gap-0.5" role="tablist" aria-label="מעבר בין התמונות">
           {Array.from({ length: total }, (_, i) => (
             <button
               key={i}
@@ -241,9 +241,9 @@ function StackPager({ total, current, controls }: { total: number; current: numb
               aria-selected={i === current}
               aria-label={`תמונה ${i + 1}`}
               onClick={() => controls.current?.goTo(i)}
-              className="grid h-4 w-4 cursor-pointer place-items-center"
+              className="grid h-4 w-3.5 cursor-pointer place-items-center"
             >
-              <span className={`block h-1 rounded-full transition-all duration-300 ${i === current ? "w-4 bg-brand-yellow" : "w-3 bg-navy/25 hover:bg-navy/50"}`} />
+              <span className={`block h-1 rounded-full transition-all duration-300 ${i === current ? "w-3.5 bg-brand-yellow" : "w-2.5 bg-navy/25 hover:bg-navy/50"}`} />
             </button>
           ))}
         </div>
