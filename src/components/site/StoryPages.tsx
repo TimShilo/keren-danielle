@@ -216,7 +216,7 @@ export function FriendsPage() {
     </>
   );
 }
-const MOMENT_PHOTOS = [7, 1, 8, 3, 10, 2, 9, 5, 4, 11, 6].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
+const MOMENT_PHOTOS = [7, 1, 14, 8, 12, 3, 10, 13, 2, 9, 5, 4, 11, 6].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
 
 export function MomentsPage() {
   const q = useContentList("moment");
