@@ -8,6 +8,7 @@ import { FoldHeading } from "./FoldHeading";
 import { trackPointer } from "./FxButton";
 import { Eyebrow } from "./HomeHero";
 import { CandleFlame } from "./CandleFlame";
+import { CardStack } from "./CardStack";
 import { DanielleCards } from "./InfoPages";
 import { MoreArrow, VideoCard } from "./HomeFeedSections";
 import { PageHero, type Crumb } from "./PageHero";
@@ -215,9 +216,48 @@ export function FriendsPage() {
     </>
   );
 }
-export const MomentsPage = () => (
-  <ListPage title="רגעים מחייה של דניאלי" crumbs={[HOME, ABOUT, DANIELLE, { label: "רגעים מחייה של דניאלי" }]} eyebrow={'על דניאלי ע"ה'} heading="רגעים מחייה של דניאלי" type="moment" current="/danielle/moments" />
-);
+const MOMENT_PHOTOS = [7, 1, 8, 3, 10, 2, 9, 5, 4, 11, 6].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
+
+export function MomentsPage() {
+  const q = useContentList("moment");
+  const [open, setOpen] = useState<ListItem | null>(null);
+  const items = q.data ?? [];
+  return (
+    <>
+      <PageHero title="רגעים מחייה של דניאלי" crumbs={[HOME, ABOUT, DANIELLE, { label: "רגעים מחייה של דניאלי" }]} />
+      <PageSections
+        sections={[
+          {
+            key: "gallery",
+            label: "גלריה",
+            tone: "glow",
+            children: (
+              <>
+                <Head eyebrow={'על דניאלי ע"ה'} title="רגעים מחייה של דניאלי" />
+                <div className="mt-12 lg:mt-[calc(var(--u)*70)]">
+                  <CardStack photos={MOMENT_PHOTOS} label="גלריית רגעים מחייה של דניאלי" />
+                </div>
+              </>
+            ),
+          },
+          {
+            key: "posts",
+            label: "הסיפורים מאחורי הרגעים",
+            tone: "white",
+            children: (
+              <>
+                <Head eyebrow="רגעים וסיפורים" title="הסיפורים מאחורי הרגעים" />
+                {items.length ? <ItemGrid items={items} onOpen={setOpen} /> : !q.isLoading && <p className="mt-10 text-center text-xl">התוכן יתווסף בקרוב.</p>}
+              </>
+            ),
+          },
+          { key: "other", label: "עוד על דניאלי", tone: "dark", edge: "sag", children: <OtherPages current="/danielle/moments" /> },
+        ]}
+      />
+      <ItemDialog item={open} onClose={() => setOpen(null)} />
+    </>
+  );
+}
 export const CreationsPage = () => (
   <ListPage title="יצירות של דניאלי" crumbs={[HOME, ABOUT, DANIELLE, { label: "יצירות של דניאלי" }]} eyebrow={'על דניאלי ע"ה'} heading="יצירות של דניאלי" type="creation" current="/danielle/creations" />
 );
