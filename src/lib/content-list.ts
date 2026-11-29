@@ -75,6 +75,10 @@ export interface PressItem {
   title: string;
   source: string;
   image: string;
+  /** key of a known newspaper / channel (its logo is shown when the article has no picture of its own) */
+  outlet: string;
+  /** name of the outlet, for a plain tile when there is no logo */
+  outletName: string;
   href: string;
   external: boolean;
 }
@@ -103,6 +107,8 @@ export function usePressArchive() {
           title: str(r["title"]),
           source: str(d["source_label"]) || str(d["source"]) || str(d["author"]),
           image: feat ? mediaUrl(feat) : "",
+          outlet: str(d["outlet"]),
+          outletName: str(d["outlet_name"]),
           href: ext || `/press/${str(r["slug"]) || str(r["id"])}`,
           external: !!ext,
         };

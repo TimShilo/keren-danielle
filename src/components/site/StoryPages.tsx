@@ -478,7 +478,18 @@ export function BookPage() {
 /* ───────── כתבו עלינו – ארכיון ───────── */
 const PER_PAGE = 20; // five rows of four
 
+/** Logos of the papers / channels (shown on articles that have no picture of their own). */
+const OUTLET_LOGOS: Record<string, { src: string; name: string; fit: "cover" | "contain" }> = {
+  makor: { src: "/images/press/makor.webp", name: "מקור ראשון", fit: "cover" },
+  maariv: { src: "/images/press/maariv.webp", name: "מעריב", fit: "cover" },
+  reshet13: { src: "/images/press/reshet13.webp", name: "רשת 13", fit: "cover" },
+  jpost: { src: "/images/press/jpost.webp", name: "The Jerusalem Post", fit: "contain" },
+  arutz7: { src: "/images/press/arutz7.webp", name: "ערוץ 7", fit: "cover" },
+};
+
 function PressTile({ p }: { p: PressItem }) {
+  const logo = !p.image ? OUTLET_LOGOS[p.outlet] : undefined;
+  const plainName = p.outletName || p.source.split(",").pop()?.trim() || "בתקשורת";
   return (
     <a
       href={p.href}
@@ -488,8 +499,10 @@ function PressTile({ p }: { p: PressItem }) {
       <span className="relative block aspect-[1/0.78] shrink-0 border-b border-black/15 bg-white">
         {p.image ? (
           <img src={p.image} alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-[8%]" />
+        ) : logo ? (
+          <img src={logo.src} alt={logo.name} loading="lazy" className={`absolute inset-0 size-full ${logo.fit === "cover" ? "object-cover" : "object-contain p-[8%]"}`} />
         ) : (
-          <span className="absolute inset-0 grid place-items-center bg-[#eef8ff] px-6 text-center text-[26px] font-bold leading-[1.1] text-navy/70">{p.source || "בתקשורת"}</span>
+          <span className="absolute inset-0 grid place-items-center bg-[#eef8ff] px-6 text-center text-[26px] font-bold leading-[1.1] text-navy/70">{plainName}</span>
         )}
       </span>
       <span className="flex flex-1 flex-col px-5 pb-4 pt-4">
