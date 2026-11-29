@@ -39,7 +39,22 @@ export function SiteHeader() {
     closeTimer.current = window.setTimeout(() => setPanel(null), 180);
   };
   useEffect(() => setPanel(null), [path]);
-  const isActive = (href: string) => href !== "#" && (path === href || path.startsWith(`${href}/`));
+  const dec = (x: string) => {
+    try {
+      return decodeURIComponent(x).replace(/\/+$/, "");
+    } catch {
+      return x.replace(/\/+$/, "");
+    }
+  };
+  // "פרס דניאלי" is a page inside the activities, so on it the prize link is lit and "פעילויות" is not
+  const PRIZE = "/activities/פרס-דניאלי";
+  const isActive = (href: string) => {
+    if (href === "#") return false;
+    const here = dec(path);
+    const h = dec(href);
+    if (h === "/activities" && (here === PRIZE || here.startsWith(`${PRIZE}/`))) return false;
+    return here === h || here.startsWith(`${h}/`);
+  };
 
   // Light-on-dark / dark-on-light: look at what is behind the header and fade the colours to match.
   useEffect(() => {
