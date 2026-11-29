@@ -1,6 +1,7 @@
 import { Facebook, Mail, Phone } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { DanielleAndPrize, type Card } from "./DanielleAndPrize";
 import { EnterFromCorner } from "./EnterFromCorner";
 import { FoldHeading } from "./FoldHeading";
 import { FxButton } from "./FxButton";
@@ -16,6 +17,31 @@ const BODY = "rte-content text-lg leading-[1.5] text-navy lg:text-[calc(var(--u)
 const CARD = "shadow-[4px_4px_9px_rgba(0,0,0,0.25)]";
 const BTN =
   "h-[50px] text-xl lg:h-[calc(var(--u)*50)] lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none lg:[&_.fx-label]:px-[calc(var(--u)*34)]";
+
+const ABOUT_CARDS: Card[] = [
+  {
+    href: "/danielle",
+    titleLines: ['על דניאלי', 'ע"ה'],
+    text: "דניאלי זוננפלד ע\"ה, נולדה בריו דה ז'ניירו שבברזיל בב' באדר א' תשנ\"ה (02/02/1995). כבר מקטנות ניתן היה להבחין בייחודיות שלה. בחיוכה, באהבת האדם שבה ובשמחת החיים המיוחדת –שבתה את ליבם של כל רואיה.",
+    img: "/images/pages/about-danielle-card.webp",
+    alt: 'דניאלי עם ילד במחלקה',
+    photo: { left: 1499, top: 121 },
+    bracket: { left: 165, top: 223 },
+    textRight: 1475,
+    textTop: 172,
+  },
+  {
+    href: "/about/foundation",
+    titleLines: ["קרן דניאלי"],
+    text: 'הקרן הוקמה בשנת תשע"ה (2015) כדי להנציח את זכרה הבלתי נשכח של דניאלי זוננפלד ע"ה. מטרת העמותה: ליזום ולהשתתף במפעלים של עשיה ונתינה.',
+    img: "/images/pages/about-foundation-card.webp",
+    alt: "אות הנשיא של אוניברסיטת בר אילן",
+    photo: { left: 752, top: 121 },
+    bracket: { left: 165, top: 223 },
+    textRight: 715,
+    textTop: 172,
+  },
+];
 
 const HOME: Crumb = { label: "בית", href: "/" };
 const ABOUT: Crumb = { label: "אודות", href: "/about" };
@@ -45,7 +71,7 @@ export function AboutOverview() {
             label: "אודות הקרן",
             tone: "glow",
             children: (
-              <div className="max-w-[1100px]">
+              <div className="max-w-[420px] lg:max-w-[calc(var(--u)*430)]">
                 <Head eyebrow="אודות" title="קרן דניאלי" />
                 <RichScrollText
                   className={`${BODY} mt-8 lg:mt-[calc(var(--u)*40)]`}
@@ -61,42 +87,8 @@ export function AboutOverview() {
             key: "two",
             label: "על דניאלי ועל הקרן",
             tone: "white",
-            children: (
-              <div className="grid gap-16 lg:grid-cols-2 lg:gap-[calc(var(--u)*120)]">
-                <div>
-                  <Eyebrow>הסיפור</Eyebrow>
-                  <h2 className={H2}>
-                    <FoldHeading text={'על דניאלי ע"ה'} />
-                  </h2>
-                  <ScrollText
-                    as="p"
-                    text={"דניאלי זוננפלד ע\"ה, נולדה בריו דה ז'ניירו שבברזיל בב' באדר א' תשנ\"ה (02/02/1995). כבר מקטנות ניתן היה להבחין בייחודיות שלה…"}
-                    className={`${BODY} mt-6 lg:mt-[calc(var(--u)*32)]`}
-                  />
-                  <div className="mt-8">
-                    <FxButton href="/danielle" variant="yellow" className={BTN}>
-                      לסיפור המלא ←
-                    </FxButton>
-                  </div>
-                </div>
-                <div>
-                  <Eyebrow>העמותה</Eyebrow>
-                  <h2 className={H2}>
-                    <FoldHeading text="קרן דניאלי" />
-                  </h2>
-                  <ScrollText
-                    as="p"
-                    text={'הקרן הוקמה בשנת תשע"ה (2015) כדי להנציח את זכרה הבלתי נשכח של דניאלי זוננפלד ע"ה.'}
-                    className={`${BODY} mt-6 lg:mt-[calc(var(--u)*32)]`}
-                  />
-                  <div className="mt-8">
-                    <FxButton href="/about/foundation" variant="yellow" className={BTN}>
-                      על הקרן ←
-                    </FxButton>
-                  </div>
-                </div>
-              </div>
-            ),
+            className: "!px-0",
+            children: <DanielleAndPrize cards={ABOUT_CARDS} />,
           },
         ]}
       />

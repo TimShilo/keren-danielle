@@ -2,7 +2,7 @@ import { FoldHeading } from "./FoldHeading";
 import { RevealStripes } from "./RevealStripes";
 import { ScrollText } from "./ScrollText";
 
-interface Card {
+export interface Card {
   href: string;
   titleLines: string[];
   text: string;
@@ -16,7 +16,7 @@ interface Card {
   textTop: number;
 }
 
-const CARDS: Card[] = [
+export const HOME_CARDS: Card[] = [
   {
     href: "/danielle",
     titleLines: ["דניאלי", "מאז ומתמיד"],
@@ -44,13 +44,13 @@ const CARDS: Card[] = [
 const u = (n: number) => `calc(var(--u) * ${n})`;
 
 /** Navy "pill" with two linked cards: Danielle always / the Danielle Prize. */
-export function DanielleAndPrize() {
+export function DanielleAndPrize({ cards = HOME_CARDS }: { cards?: Card[] } = {}) {
   return (
     <div className="w-full">
       <div data-dark="" className="relative flex w-full flex-col gap-12 bg-navy px-[5%] py-12 text-white lg:block lg:h-[calc(var(--u)*613)] lg:bg-transparent lg:p-0">
         {/* the navy band: round left end at 371, runs to the right edge of the screen */}
         <div aria-hidden className="absolute hidden bg-navy lg:left-[calc(var(--u)*371)] lg:right-0 lg:top-0 lg:block lg:h-full lg:rounded-l-[calc(var(--u)*306.5)]" />
-        {CARDS.map((c, idx) => (
+        {cards.map((c, idx) => (
           <a
             key={c.href}
             href={c.href}
