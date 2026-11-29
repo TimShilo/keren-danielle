@@ -244,23 +244,83 @@ export function FoundationView() {
       <PageSections
         sections={[
           {
-            key: "vision",
-            label: "חזון ויעדים",
+            key: "intro",
+            label: "קרן דניאלי",
             tone: "glow",
             children: (
-              <div className="max-w-[1200px]">
-                <Head eyebrow="הקרן" title="חזון ויעדים" />
-                <RichScrollText
-                  className={`${BODY} mt-8 lg:mt-[calc(var(--u)*40)]`}
-                  html={paras(
-                    'הקרן הוקמה בשנת תשע"ה (2015) כדי להנציח את זכרה הבלתי נשכח של דניאלי זוננפלד ע"ה.',
-                    "מטרות העמותה הינם ליזום וכן לתמוך ולסייע לפרויקטים נבחרים. כר הפעולה של העמותה כולל את תחומי החינוך, הרפואה וסיוע לפרט, עם נתינת דגש על אוכלוסיות מוחלשות.",
-                    "הקרן נותנת תשומת לב ממוקדת לעזרה לנזקקים, לעזרה במצוקה יומיומית או מזדמנת, וכן מקרים של עזרה ב'הכנסת כלה' של זוגות ממשפחות חסרות אמצעים.",
-                    "במוקד העשיה עומד גם עולם 'רפואה עם לב', ראית החולה והתמיכה בו – באמצעות הענקת פרס דניאלי לצוותי רפואה יוצאים מגדר הרגיל, ובעידוד רפואה מתחשבת ואנושית לחולה ולסביבתו.",
-                    "כמו כן מקדישה העמותה תשומת לב להדגשת עולם הנתינה והאמפתיה במערך החינוך האקדמי, זאת על ידי הענקת מלגות לתלמידים ולסטודנטים המשלבים את לימודיהם עם תרומה לקהילה.",
-                    '<strong>דרכה של דניאלי ע"ה הייתה להעניק תמיד חום ואהבה לכל אחד, דרך זו היא נר לרגלי העמותה ופעילותה.</strong>',
-                  )}
+              <div className="max-w-[900px]">
+                <Eyebrow>הקרן</Eyebrow>
+                <h2 className={H2}>
+                  <FoldHeading text="קרן דניאלי" />
+                </h2>
+                <ScrollText
+                  as="p"
+                  text={'הקרן הוקמה בשנת תשע"ה (2015) כדי להנציח את זכרה הבלתי נשכח של דניאלי זוננפלד ע"ה'}
+                  className={`${BODY} mt-6 lg:mt-[calc(var(--u)*32)]`}
                 />
+              </div>
+            ),
+          },
+          {
+            key: "vision",
+            label: "חזון ויעדים",
+            tone: "white",
+            children: (
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-[calc(var(--u)*120)]">
+                <div>
+                  <Eyebrow>הקרן</Eyebrow>
+                  <h2 className={H2}>
+                    <FoldHeading text="חזון ויעדים" />
+                  </h2>
+                  <RichScrollText
+                    className={`${BODY} mt-6 lg:mt-[calc(var(--u)*32)]`}
+                    html={paras(
+                      "מטרות העמותה הינם ליזום וכן לתמוך ולסייע לפרויקטים נבחרים. כר הפעולה של העמותה כולל את תחומי <strong>החינוך, הרפואה וסיוע לפרט</strong>, עם נתינת דגש על אוכלוסיות מוחלשות.",
+                      "הקרן נותנת תשומת לב ממוקדת ל<strong>עזרה לנזקקים</strong>, לעזרה במצוקה יומיומית או מזדמנת, וכן מקרים של עזרה ב'הכנסת כלה' של זוגות ממשפחות חסרות אמצעים.",
+                    )}
+                  />
+                </div>
+                <RevealStripes src="/images/pages/foundation-event.webp" alt="מוטי זוננפלד בטקס הענקת אות הנשיא" aspect="3 / 2" className="mx-auto w-full max-w-[560px] lg:max-w-none">
+                  <img
+                    data-deco
+                    src="/images/home/svg/bracket-yellow.svg"
+                    alt=""
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-4 -right-4 hidden w-28 translate-x-3 translate-y-3 lg:block"
+                  />
+                </RevealStripes>
+              </div>
+            ),
+          },
+          {
+            key: "focus",
+            label: "במוקד העשייה",
+            tone: "glow",
+            children: (
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-[calc(var(--u)*120)]">
+                <RevealStripes src="/images/pages/foundation-medal.webp" alt="אות הנשיא של אוניברסיטת בר אילן" aspect="3 / 2" className="mx-auto w-full max-w-[560px] lg:order-2 lg:max-w-none">
+                  <img
+                    data-deco
+                    src="/images/home/svg/bracket-yellow.svg"
+                    alt=""
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-4 -right-4 hidden w-28 translate-x-3 translate-y-3 lg:block"
+                  />
+                </RevealStripes>
+                <div className="lg:order-1">
+                  <Eyebrow>רפואה עם לב</Eyebrow>
+                  <h2 className={H2}>
+                    <FoldHeading text="במוקד העשייה" />
+                  </h2>
+                  <RichScrollText
+                    className={`${BODY} mt-6 lg:mt-[calc(var(--u)*32)]`}
+                    html={paras(
+                      "במוקד העשיה עומד גם עולם 'רפואה עם לב', ראית החולה והתמיכה בו – באמצעות הענקת <strong>פרס דניאלי</strong> לצוותי רפואה יוצאים מגדר הרגיל, ובעידוד רפואה מתחשבת ואנושית לחולה ולסביבתו.",
+                      "כמו כן מקדישה העמותה תשומת לב להדגשת עולם הנתינה והאמפתיה ב<strong>מערך החינוך האקדמי</strong>, זאת על ידי הענקת מלגות לתלמידים ולסטודנטים המשלבים את לימודיהם עם תרומה לקהילה.",
+                      "<strong>דרכה</strong> של דניאלי ע\"ה הייתה להעניק תמיד חום ואהבה לכל אחד, דרך זו היא נר לרגלי העמותה ופעילותה.",
+                    )}
+                  />
+                </div>
               </div>
             ),
           },
