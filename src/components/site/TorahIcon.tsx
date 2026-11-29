@@ -1,14 +1,27 @@
-import { createLucideIcon } from "lucide-react";
+import type { ComponentType, CSSProperties } from "react";
 
-/** A Torah scroll (two rollers with the parchment between them) – the "יהדות" icon, drawn in the same style as the lucide icons. */
-export const TorahIcon = createLucideIcon("TorahScroll", [
-  ["path", { d: "M5 4v16", key: "l" }],
-  ["path", { d: "M19 4v16", key: "r" }],
-  ["path", { d: "M3 4h4", key: "lt" }],
-  ["path", { d: "M17 4h4", key: "rt" }],
-  ["path", { d: "M3 20h4", key: "lb" }],
-  ["path", { d: "M17 20h4", key: "rb" }],
-  ["path", { d: "M8.5 9h7", key: "t1" }],
-  ["path", { d: "M8.5 12.5h7", key: "t2" }],
-  ["path", { d: "M8.5 16h4", key: "t3" }],
-]);
+/** Any icon of the activity menus: a lucide icon or one of the two drawn icons below. */
+export type IconType = ComponentType<{ className?: string; style?: CSSProperties; "aria-hidden"?: boolean | "true" | "false" }>;
+
+/** The foundation's own icons (SVG files), painted with the current text colour like a font icon. */
+function maskIcon(src: string): IconType {
+  return function MaskIcon({ className = "", style, ...rest }) {
+    return (
+      <span
+        {...rest}
+        className={`inline-block ${className}`}
+        style={{
+          backgroundColor: "currentColor",
+          WebkitMask: `url(${src}) center / contain no-repeat`,
+          mask: `url(${src}) center / contain no-repeat`,
+          ...style,
+        }}
+      />
+    );
+  };
+}
+
+/** "יהדות" – a Torah scroll. */
+export const TorahIcon = maskIcon("/images/home/icons/judaism.svg");
+/** "חברה ורווחה" – people. */
+export const SocietyIcon = maskIcon("/images/home/icons/society.svg");

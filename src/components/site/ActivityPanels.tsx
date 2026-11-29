@@ -1,10 +1,10 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { activityPageQuery } from "@/lib/activities";
 import { loadGsap } from "@/lib/gsap";
-import { ArrowLeft, GraduationCap, Hospital, Users, type LucideIcon } from "lucide-react";
-import { TorahIcon } from "./TorahIcon";
+import { ArrowLeft, GraduationCap, Hospital } from "lucide-react";
+import { SocietyIcon, TorahIcon, type IconType } from "./TorahIcon";
 
-const ICONS = { health: Hospital, education: GraduationCap, society: Users, judaism: TorahIcon } as const;
+const ICONS = { health: Hospital, education: GraduationCap, society: SocietyIcon, judaism: TorahIcon } as const;
 
 export interface PanelItem {
   key: string;
@@ -12,7 +12,7 @@ export interface PanelItem {
   text?: string;
   href: string;
   img?: string | undefined;
-  icon?: LucideIcon | undefined;
+  icon?: IconType | undefined;
   /** CSS object-position of the photo (default: centre) */
   pos?: string | undefined;
   /** object-position once the panel is expanded */

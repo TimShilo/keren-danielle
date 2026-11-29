@@ -1,5 +1,5 @@
-import { GraduationCap, Hospital, Users, type LucideIcon } from "lucide-react";
-import { TorahIcon } from "./TorahIcon";
+import { GraduationCap, Hospital } from "lucide-react";
+import { SocietyIcon, TorahIcon, type IconType } from "./TorahIcon";
 
 /** Photos for sub-activities (by name); anything else falls back to the activity page's own image. */
 export const SUB_PHOTOS: Record<string, string> = {
@@ -57,18 +57,18 @@ export const SUB_PHOTO_POS_OPEN: Record<string, string> = {
   "לב דניאלי בוני עולם": "50% 55%", // keep the standing speaker's head in frame
   "למענם": "50% 30%", // keep the elderly man's head in frame
 };
-export const MAIN_ICONS: Record<string, LucideIcon> = {
+export const MAIN_ICONS: Record<string, IconType> = {
   "בריאות ורפואה": Hospital,
   "חינוך ולמידה": GraduationCap,
-  "חברה ורווחה": Users,
+  "חברה ורווחה": SocietyIcon,
   "יהדות": TorahIcon,
 };
 
-const BY_NAME: Record<string, { img: string; Icon: LucideIcon }> = {
+const BY_NAME: Record<string, { img: string; Icon: IconType }> = {
   "בריאות ורפואה": { img: "/images/home/activities/cat-health.webp", Icon: Hospital },
   "חינוך ולמידה": { img: "/images/home/activities/cat-education.webp", Icon: GraduationCap },
   "יהדות": { img: "/images/home/activities/cat-society.webp", Icon: TorahIcon },
-  "חברה ורווחה": { img: "/images/home/activities/cat-judaism.webp", Icon: Users },
+  "חברה ורווחה": { img: "/images/home/activities/cat-judaism.webp", Icon: SocietyIcon },
 };
 
 /**
@@ -87,7 +87,7 @@ export function CategoryCard({
   subs?: string[];
   /** overrides the built-in photo of the main categories */
   image?: string | undefined;
-  icon?: LucideIcon | undefined;
+  icon?: IconType | undefined;
 }) {
   const meta = BY_NAME[name];
   const Icon = icon ?? meta?.Icon ?? TorahIcon;

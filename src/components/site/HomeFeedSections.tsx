@@ -1,5 +1,5 @@
-import { ArrowLeft, GraduationCap, Hospital, User, Users } from "lucide-react";
-import { TorahIcon } from "./TorahIcon";
+import { ArrowLeft, GraduationCap, Hospital, User } from "lucide-react";
+import { SocietyIcon, TorahIcon } from "./TorahIcon";
 import { useState } from "react";
 import {
   DEMO_NEWS,
@@ -42,7 +42,7 @@ const CHIP = {
   education: { Icon: GraduationCap, color: "#F37021" },
   health: { Icon: Hospital, color: "#8AC640" },
   tradition: { Icon: TorahIcon, color: "#E2B600" },
-  welfare: { Icon: Users, color: "#C41D24" },
+  welfare: { Icon: SocietyIcon, color: "#C41D24" },
 } as const;
 
 export function NewsCard({ n }: { n: NewsCardData }) {
