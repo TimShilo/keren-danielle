@@ -70,25 +70,26 @@ export function AboutOverview() {
             key: "intro",
             label: "אודות הקרן",
             tone: "glow",
-            children: (
-              <div className="max-w-[420px] lg:max-w-[calc(var(--u)*430)]">
-                <Head eyebrow="אודות" title="קרן דניאלי" />
-                <RichScrollText
-                  className={`${BODY} mt-8 lg:mt-[calc(var(--u)*40)]`}
-                  html={paras(
-                    'קרן דניאלי הינה עמותה שהוקמה בשנת תשע"ה (2015) כדי להנציח את זכרה הבלתי נשכח של דניאלי זוננפלד ע"ה.',
-                    "מטרת העמותה היא ליזום ולהשתתף במפעלים של עשיה ונתינה, ולהפיץ את האור האכפתיות והאהבה שסמלו את דניאלי.",
-                  )}
-                />
-              </div>
-            ),
-          },
-          {
-            key: "two",
-            label: "על דניאלי ועל הקרן",
-            tone: "white",
             className: "!px-0",
-            children: <DanielleAndPrize cards={ABOUT_CARDS} />,
+            children: (
+              <>
+                <div className="px-[5%]">
+                  <div className="max-w-[420px] lg:max-w-[calc(var(--u)*430)]">
+                    <Head eyebrow="אודות" title="קרן דניאלי" />
+                    <RichScrollText
+                      className={`${BODY} mt-8 lg:mt-[calc(var(--u)*40)]`}
+                      html={paras(
+                        'קרן דניאלי הינה עמותה שהוקמה בשנת תשע"ה (2015) כדי להנציח את זכרה הבלתי נשכח של דניאלי זוננפלד ע"ה.',
+                        "מטרת העמותה היא ליזום ולהשתתף במפעלים של עשיה ונתינה, ולהפיץ את האור האכפתיות והאהבה שסמלו את דניאלי.",
+                      )}
+                    />
+                  </div>
+                </div>
+                <div className="mt-[100px]">
+                  <DanielleAndPrize cards={ABOUT_CARDS} />
+                </div>
+              </>
+            ),
           },
         ]}
       />
