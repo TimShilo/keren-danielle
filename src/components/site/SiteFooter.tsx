@@ -52,7 +52,7 @@ function FooterActivities() {
   return (
     <nav aria-label="פעילות" className="col-span-2 lg:col-span-1">
       <h2 className="text-[16px] font-bold leading-[1.3]">פעילות</h2>
-      <div className="mt-6 grid gap-x-10 gap-y-7 sm:grid-flow-col sm:grid-rows-2 lg:mt-[calc(var(--u)*26)] lg:gap-x-[calc(var(--u)*40)] lg:gap-y-[calc(var(--u)*30)]">
+      <div className="mt-6 grid gap-x-5 gap-y-7 grid-cols-2 lg:mt-[calc(var(--u)*26)] lg:grid-cols-4 lg:gap-x-[calc(var(--u)*28)]">
         {groups.map((g) => {
           const Icon = MAIN_ICONS[g.name] ?? TorahIcon;
           return (
@@ -61,7 +61,7 @@ function FooterActivities() {
                 <Icon aria-hidden className="size-5 shrink-0" />
                 {g.name}
               </a>
-              <ul className="mt-3 grid grid-cols-1 gap-x-5 gap-y-1.5 sm:grid-cols-2">
+              <ul className="mt-3 space-y-1.5">
                 {g.subs.map((sub) => (
                   <li key={sub.name}>
                     <a href={sub.href} className="flex items-start gap-2 text-[16px] leading-[1.3] text-white/90 transition-colors hover:text-brand-yellow">
@@ -88,7 +88,7 @@ export function SiteFooter() {
       <QuoteCarousel />
       <div className="relative bg-[linear-gradient(to_bottom,#082944_26%,#0c448a_95%)] px-[5%] pb-14 lg:pb-0">
         <div className="pt-[54px] lg:pt-[calc(var(--u)*54)]"></div>
-        <div className="mx-auto grid grid-cols-2 gap-x-6 gap-y-12 lg:max-w-none lg:grid-cols-[934fr_424fr_562fr] lg:gap-x-0 lg:pb-[calc(var(--u)*50)]">
+        <div className="mx-auto grid grid-cols-2 gap-x-6 gap-y-12 lg:max-w-none lg:grid-cols-[1100fr_370fr_450fr] lg:gap-x-0 lg:pb-[calc(var(--u)*50)]">
           <FooterActivities />
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={c.title} className="col-span-2 lg:col-span-1">
