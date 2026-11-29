@@ -15,8 +15,30 @@ const CFG = { visible: 5, autoplay: 1800, duration: 0.5, minRot: 3.5, maxRot: 9,
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const rot = () => (Math.random() > 0.5 ? 1 : -1) * rnd(CFG.minRot, CFG.maxRot);
 
-export function CardStack({ photos, label, className = "" }: { photos: StackPhoto[]; label: string; className?: string }) {
+export interface StackControls {
+  next: () => void;
+  prev: () => void;
+  goTo: (index: number) => void;
+}
+
+export function CardStack({
+  photos,
+  label,
+  className = "",
+  controlsRef,
+  onChange,
+}: {
+  photos: StackPhoto[];
+  label: string;
+  className?: string;
+  /** filled with next / prev / goTo so a pager can drive the stack */
+  controlsRef?: React.MutableRefObject<StackControls | null>;
+  /** called with the index of the photo that is on top whenever it changes */
+  onChange?: (index: number) => void;
+}) {
   const root = useRef<HTMLDivElement>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   useEffect(() => {
     const el = root.current;
@@ -39,6 +61,8 @@ export function CardStack({ photos, label, className = "" }: { photos: StackPhot
       let sx = 0;
       let sy = 0;
       let tl: { kill: () => void } | null = null;
+      let queue = 0; // pending steps from the pager: >0 forward, <0 backward
+      const idx = (c: HTMLElement | undefined) => Number(c?.dataset["card"] ?? 0);
 
       const layout = () => {
         const m = new Map<HTMLElement, gsap.TweenVars>();
@@ -59,27 +83,79 @@ export function CardStack({ photos, label, className = "" }: { photos: StackPhot
         timer = window.setTimeout(next, CFG.autoplay);
       };
 
-      function next() {
+      const finish = () => {
+        busy = false;
+        if (queue !== 0) {
+          const dir = queue > 0 ? 1 : -1;
+          queue -= dir;
+          if (dir > 0) next(true);
+          else prev(true);
+        } else plan();
+      };
+
+      function next(fast = false) {
         if (busy) return;
         busy = true;
         stop();
         const top = order.shift();
         if (!top) return;
         order.push(top);
+        onChangeRef.current?.(idx(order[0]));
         const target = layout();
+        const d = fast ? CFG.duration * 0.55 : CFG.duration;
         const t = gsap.timeline({
-          defaults: { duration: CFG.duration, ease: "power3.inOut" },
+          defaults: { duration: d, ease: "power3.inOut" },
           onComplete: () => {
             gsap.set(top, target.get(top) ?? {});
-            busy = false;
-            plan();
+            finish();
           },
         });
         tl = t;
-        t.to(top, { xPercent: -50, yPercent: -50, x: Math.max(el!.offsetWidth * 0.68, 280), y: rnd(-40, 18), rotation: rnd(13, 18), scale: 0.97, autoAlpha: 0, duration: CFG.duration * 0.9, ease: "power2.in" }, 0);
+        t.to(top, { xPercent: -50, yPercent: -50, x: Math.max(el!.offsetWidth * 0.68, 280), y: rnd(-40, 18), rotation: rnd(13, 18), scale: 0.97, autoAlpha: 0, duration: d * 0.9, ease: "power2.in" }, 0);
         order.forEach((c) => {
           if (c !== top) t.to(c, target.get(c) ?? {}, 0);
         });
+      }
+
+      // back: the last card comes in again from the right and lands on top
+      function prev(fast = false) {
+        if (busy) return;
+        busy = true;
+        stop();
+        const back = order.pop();
+        if (!back) return;
+        order.unshift(back);
+        onChangeRef.current?.(idx(back));
+        const target = layout();
+        const d = fast ? CFG.duration * 0.55 : CFG.duration;
+        gsap.set(back, { xPercent: -50, yPercent: -50, x: Math.max(el!.offsetWidth * 0.68, 280), y: rnd(-40, 18), rotation: rnd(13, 18), scale: 0.97, autoAlpha: 0, zIndex: 200 });
+        const t = gsap.timeline({
+          defaults: { duration: d, ease: "power3.inOut" },
+          onComplete: () => {
+            gsap.set(back, target.get(back) ?? {});
+            finish();
+          },
+        });
+        tl = t;
+        order.forEach((c) => t.to(c, c === back ? { ...(target.get(c) ?? {}), zIndex: 200 } : (target.get(c) ?? {}), 0));
+      }
+
+      if (controlsRef) {
+        controlsRef.current = {
+          next: () => (busy ? (queue += 1) : next()),
+          prev: () => (busy ? (queue -= 1) : prev()),
+          goTo: (target) => {
+            const n = order.length;
+            const diff = (((target - idx(order[0])) % n) + n) % n;
+            if (!diff) return;
+            const steps = diff <= n / 2 ? diff : diff - n;
+            const dir = steps > 0 ? 1 : -1;
+            queue += steps - dir;
+            if (busy) queue += dir;
+            else if (dir > 0) next(Math.abs(steps) > 1);
+            else prev(Math.abs(steps) > 1);
+          },
+        };
       }
 
       const onDown = (e: PointerEvent) => {
@@ -133,6 +209,7 @@ export function CardStack({ photos, label, className = "" }: { photos: StackPhot
       plan();
 
       cleanup = () => {
+        if (controlsRef) controlsRef.current = null;
         stop();
         tl?.kill();
         io.disconnect();
@@ -163,7 +240,7 @@ export function CardStack({ photos, label, className = "" }: { photos: StackPhot
       {photos.map((p, i) => (
         <div
           key={p.src}
-          data-card
+          data-card={i}
           className="invisible absolute left-1/2 top-1/2 m-0 size-full touch-pan-y overflow-hidden rounded-[3px] bg-white p-[5px] opacity-0 shadow-[0_22px_45px_rgba(10,27,55,0.16),0_5px_14px_rgba(10,27,55,0.10)] will-change-transform sm:p-[8px]"
         >
           <img src={p.src} alt={p.alt} draggable={false} loading={i < 3 ? undefined : "lazy"} className="pointer-events-none block size-full select-none object-cover" />

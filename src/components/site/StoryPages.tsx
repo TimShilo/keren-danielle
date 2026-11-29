@@ -1,6 +1,6 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
 import { useContentList, usePageItem, usePressArchive, type ListItem, type PressItem } from "@/lib/content-list";
 import { shortTitle } from "./PageHero";
 import type { VideoCardData } from "@/lib/home-feed";
@@ -8,7 +8,7 @@ import { FoldHeading } from "./FoldHeading";
 import { trackPointer } from "./FxButton";
 import { Eyebrow } from "./HomeHero";
 import { CandleFlame } from "./CandleFlame";
-import { CardStack } from "./CardStack";
+import { CardStack, type StackControls } from "./CardStack";
 import { MasonryGallery } from "./MasonryGallery";
 import { DanielleCards } from "./InfoPages";
 import { MoreArrow, VideoCard } from "./HomeFeedSections";
@@ -219,7 +219,45 @@ export function FriendsPage() {
 }
 const MOMENT_PHOTOS = [7, 1, 14, 19, 8, 12, 16, 3, 15, 10, 13, 17, 2, 9, 18, 5, 4, 11, 6].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
 
+/** Pager under the stack: arrows, "03 / 19" and a row of dashes (the current one yellow). */
+function StackPager({ total, current, controls }: { total: number; current: number; controls: React.MutableRefObject<StackControls | null> }) {
+  const two = (n: number) => String(n).padStart(2, "0");
+  const btn = "grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-[linear-gradient(to_bottom,#082944_26%,#0c448a_95%)] text-white transition-transform duration-200 hover:scale-110 lg:size-[calc(var(--u)*64)] lg:min-h-12 lg:min-w-12";
+  return (
+    <div className="relative z-10 mx-auto mt-24 flex w-full max-w-[640px] items-center justify-between gap-4 px-2 lg:mt-[calc(var(--u)*110)]" dir="rtl">
+      <button type="button" aria-label="התמונה הבאה" onClick={() => controls.current?.next()} className={btn}>
+        <ChevronRight className="size-5" />
+      </button>
+      <div className="flex min-w-0 flex-col items-center gap-3">
+        <span className="text-lg font-bold tabular-nums text-navy" dir="ltr">
+          {two(current + 1)} / {two(total)}
+        </span>
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-1.5" role="tablist" aria-label="מעבר בין התמונות">
+          {Array.from({ length: total }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === current}
+              aria-label={`תמונה ${i + 1}`}
+              onClick={() => controls.current?.goTo(i)}
+              className="grid h-4 w-4 cursor-pointer place-items-center"
+            >
+              <span className={`block h-1 rounded-full transition-all duration-300 ${i === current ? "w-4 bg-brand-yellow" : "w-3 bg-navy/25 hover:bg-navy/50"}`} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <button type="button" aria-label="התמונה הקודמת" onClick={() => controls.current?.prev()} className={btn}>
+        <ChevronLeft className="size-5" />
+      </button>
+    </div>
+  );
+}
+
 export function MomentsPage() {
+  const controls = useRef<StackControls | null>(null);
+  const [cur, setCur] = useState(0);
   const q = useContentList("moment");
   const [open, setOpen] = useState<ListItem | null>(null);
   const items = q.data ?? [];
@@ -236,8 +274,9 @@ export function MomentsPage() {
               <>
                 <Head eyebrow={'על דניאלי ע"ה'} title="רגעים מחייה של דניאלי" />
                 <div className="mt-12 lg:mt-[calc(var(--u)*70)]">
-                  <CardStack photos={MOMENT_PHOTOS} label="גלריית רגעים מחייה של דניאלי" />
+                  <CardStack photos={MOMENT_PHOTOS} label="גלריית רגעים מחייה של דניאלי" controlsRef={controls} onChange={setCur} />
                 </div>
+                <StackPager total={MOMENT_PHOTOS.length} current={cur} controls={controls} />
               </>
             ),
           },
