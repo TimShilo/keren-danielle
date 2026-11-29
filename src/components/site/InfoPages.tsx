@@ -1,4 +1,4 @@
-import { Facebook, Mail, Phone } from "lucide-react";
+import { ArrowLeft, CircleAlert, Facebook, Mail, Phone } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { DanielleAndPrize, type Card } from "./DanielleAndPrize";
@@ -478,48 +478,124 @@ export function CertificatesView() {
 }
 
 /* ───────────── צור קשר ───────────── */
+const TOPICS = ["לשתף זיכרון", "לשאול על פעילות הקרן", "פנייה אחרת"] as const;
+const MAX_MSG = 1000;
+
+function FieldNote({ show, children }: { show: boolean; children: ReactNode }) {
+  return (
+    <p className={`mt-2 flex items-center gap-2 text-[15px] leading-none text-black transition-opacity duration-200 lg:text-[calc(var(--u)*16)] ${show ? "opacity-100" : "opacity-0"}`} aria-live="polite">
+      <CircleAlert className="size-4 shrink-0" aria-hidden />
+      <span>{show ? children : "\u00a0"}</span>
+    </p>
+  );
+}
+
 function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [topic, setTopic] = useState<(typeof TOPICS)[number]>(TOPICS[0]);
+  const [v, setV] = useState({ name: "", email: "", message: "" });
+  const [tried, setTried] = useState(false);
+  const bad = {
+    name: v.name.trim().length < 2,
+    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()),
+    message: v.message.trim().length < 2,
+  };
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     if (String(f.get("website") ?? "")) return; // honeypot
+    setTried(true);
+    if (bad.name || bad.email || bad.message) return;
     setState("sending");
     const { error } = await supabase.from("contact_messages").insert({
-      name: String(f.get("name") ?? "").trim(),
-      email: String(f.get("email") ?? "").trim(),
-      message: String(f.get("message") ?? "").trim(),
+      name: v.name.trim(),
+      email: v.email.trim(),
+      message: v.message.trim(),
+      topic,
     });
     if (error) return setState("error");
-    e.currentTarget.reset();
+    setV({ name: "", email: "", message: "" });
+    setTried(false);
     setState("sent");
   };
-  const field = "w-full rounded-xl border border-navy/20 bg-white px-4 py-3 text-lg text-navy outline-none focus:border-navy focus:ring-2 focus:ring-brand-yellow";
+  const field =
+    "w-full rounded-full border border-black/30 bg-white px-6 py-3.5 text-lg text-black outline-none transition-colors placeholder:text-black/45 focus:border-black focus:ring-2 focus:ring-black/15 lg:px-[calc(var(--u)*26)] lg:py-[calc(var(--u)*15)] lg:text-[calc(var(--u)*20)]";
   return (
-    <form onSubmit={submit} className={`space-y-4 rounded-[25px] bg-white p-6 lg:p-[calc(var(--u)*40)] ${CARD}`}>
+    <form onSubmit={submit} noValidate className={`rounded-[25px] bg-white p-6 text-black lg:p-[calc(var(--u)*44)] ${CARD}`}>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <label className="block">
-        <span className="sr-only">שם מלא</span>
-        <input name="name" placeholder="שם מלא" maxLength={200} className={field} />
-      </label>
-      <label className="block">
-        <span className="sr-only">אימייל</span>
-        <input name="email" type="email" dir="ltr" required placeholder="אימייל" maxLength={320} className={`${field} text-start`} />
-      </label>
-      <label className="block">
-        <span className="sr-only">הודעה</span>
-        <textarea name="message" required rows={5} placeholder="מה הודעתך" maxLength={5000} className={field} />
-      </label>
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+        <div>
+          <input name="name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} placeholder="שם מלא" aria-label="שם מלא" maxLength={200} aria-invalid={tried && bad.name} className={field} />
+          <FieldNote show={tried && bad.name}>איך נקרא לך? נשמח לשם.</FieldNote>
+        </div>
+        <div>
+          <input
+            name="email"
+            type="email"
+            dir="rtl"
+            value={v.email}
+            onChange={(e) => setV({ ...v, email: e.target.value })}
+            placeholder="אימייל"
+            aria-label="אימייל"
+            maxLength={320}
+            aria-invalid={tried && bad.email}
+            className={field}
+          />
+          <FieldNote show={tried && bad.email}>נא להזין כתובת אימייל תקינה.</FieldNote>
+        </div>
+      </div>
+
+      <div role="radiogroup" aria-label="במה מדובר" className="mt-5 flex flex-wrap gap-3 lg:mt-[calc(var(--u)*24)]">
+        {TOPICS.map((t) => (
+          <button
+            key={t}
+            type="button"
+            role="radio"
+            aria-checked={topic === t}
+            onClick={() => setTopic(t)}
+            className={`cursor-pointer rounded-full border px-6 py-3 text-lg font-bold leading-none transition-colors duration-200 lg:px-[calc(var(--u)*26)] lg:py-[calc(var(--u)*14)] lg:text-[calc(var(--u)*19)] ${
+              topic === t ? "border-black bg-black text-white" : "border-black/20 bg-white text-black/70 hover:border-black hover:text-black"
+            }`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 lg:mt-[calc(var(--u)*24)]">
+        <textarea
+          name="message"
+          rows={6}
+          value={v.message}
+          onChange={(e) => setV({ ...v, message: e.target.value.slice(0, MAX_MSG) })}
+          placeholder="ספרו לנו, במה נוכל לעזור?"
+          aria-label="הודעה"
+          maxLength={MAX_MSG}
+          aria-invalid={tried && bad.message}
+          className={`${field.replace("rounded-full", "rounded-[26px]")} min-h-[170px] resize-y py-4`}
+        />
+        <div className="flex items-start justify-between gap-4">
+          <FieldNote show={tried && bad.message}>כתבו הודעה קצרה.</FieldNote>
+          <span dir="ltr" className="mt-2 shrink-0 text-[15px] leading-none text-black/55 lg:text-[calc(var(--u)*16)]">
+            {v.message.length} / {MAX_MSG}
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 lg:mt-[calc(var(--u)*28)]">
         <button
           type="submit"
           disabled={state === "sending"}
-          className="h-[50px] cursor-pointer rounded-full bg-brand-yellow px-10 text-xl font-bold text-navy transition-transform hover:scale-[1.03] disabled:opacity-60 lg:h-[calc(var(--u)*50)] lg:text-[calc(var(--u)*20)]"
+          className="inline-flex h-[54px] cursor-pointer items-center gap-3 rounded-full bg-black px-9 text-xl font-bold text-white transition-transform duration-200 hover:scale-[1.03] disabled:opacity-60 lg:h-[calc(var(--u)*56)] lg:text-[calc(var(--u)*20)]"
         >
-          {state === "sending" ? "שולח…" : "שלח"}
+          {state === "sending" ? "שולח…" : "שליחה"} <ArrowLeft className="size-5" aria-hidden />
         </button>
-        <p aria-live="polite" className={`text-lg ${state === "error" ? "text-red-700" : "text-navy"}`}>
-          {state === "sent" ? "תודה! ההודעה נשלחה, נחזור אליכם בהקדם." : state === "error" ? "משהו השתבש. אפשר לנסות שוב או לפנות בטלפון." : ""}
+        <p aria-live="polite" className={`text-[17px] lg:text-[calc(var(--u)*18)] ${state === "error" ? "font-bold text-red-700" : "text-black/60"}`}>
+          {state === "sent"
+            ? "תודה! ההודעה נשלחה, נחזור אליכם בהקדם."
+            : state === "error"
+              ? "משהו השתבש. אפשר לנסות שוב או לפנות בטלפון."
+              : "נחזור אליכם במייל. בלי רשימות תפוצה, אף פעם."}
         </p>
       </div>
     </form>
