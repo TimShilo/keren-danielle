@@ -1,22 +1,14 @@
 import { Facebook, Instagram, Mail, Phone, Youtube } from "lucide-react";
 import type { ReactNode } from "react";
+import { useMegaMenu } from "@/lib/activities";
+import { MAIN_ICONS } from "./CategoryCard";
 import { QuoteCarousel } from "./QuoteCarousel";
+import { TorahIcon } from "./TorahIcon";
 
 const COLUMNS = [
   {
-    title: "פעילות",
-    wide: false,
-    links: [
-      { label: "בריאות ורפואה", href: "/activities/%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA-%D7%95%D7%A8%D7%A4%D7%95%D7%90%D7%94" },
-      { label: "חינוך ולמידה", href: "/activities/%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%95%D7%9C%D7%9E%D7%99%D7%93%D7%94" },
-      { label: "חברה ורווחה", href: "/activities/%D7%9E%D7%A1%D7%95%D7%A8%D7%AA-%D7%95%D7%97%D7%91%D7%A8%D7%94" },
-      { label: "יהדות", href: "/activities/%D7%A8%D7%95%D7%95%D7%97%D7%94-%D7%95%D7%A7%D7%94%D7%99%D7%9C%D7%94" },
-    ],
-  },
-  {
     title: "מפת האתר",
     // the same pages, in the same order, as the header menu ("עוד..." items last)
-    wide: true,
     links: [
       { label: "אודות", href: "/about" },
       { label: "פעילויות", href: "/activities" },
@@ -53,6 +45,40 @@ function ContactRow({ href, icon, children, external }: { href: string; icon: Re
   );
 }
 
+/** The activities as in the mega menu (main activity with its icon, its sub-activities below) – without photos, in the small footer text. */
+function FooterActivities() {
+  const q = useMegaMenu();
+  const groups = q.data ?? [];
+  return (
+    <nav aria-label="פעילות" className="col-span-2 lg:col-span-1">
+      <h2 className="text-[16px] font-bold leading-[1.3]">פעילות</h2>
+      <div className="mt-6 grid gap-x-10 gap-y-7 sm:grid-flow-col sm:grid-rows-2 lg:mt-[calc(var(--u)*26)] lg:gap-x-[calc(var(--u)*40)] lg:gap-y-[calc(var(--u)*30)]">
+        {groups.map((g) => {
+          const Icon = MAIN_ICONS[g.name] ?? TorahIcon;
+          return (
+            <div key={g.href} className="min-w-0">
+              <a href={g.href} className="group inline-flex items-center gap-2.5 text-[16px] font-bold leading-[1.3] transition-colors hover:text-brand-yellow">
+                <Icon aria-hidden className="size-5 shrink-0" />
+                {g.name}
+              </a>
+              <ul className="mt-3 grid grid-cols-1 gap-x-5 gap-y-1.5 sm:grid-cols-2">
+                {g.subs.map((sub) => (
+                  <li key={sub.name}>
+                    <a href={sub.href} className="flex items-start gap-2 text-[16px] leading-[1.3] text-white/90 transition-colors hover:text-brand-yellow">
+                      <Icon aria-hidden className="mt-[3px] size-4 shrink-0 opacity-80" />
+                      {sub.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
 /** Same footer on every page of the site. */
 export function SiteFooter() {
   const year = Math.max(2027, new Date().getFullYear());
@@ -62,13 +88,14 @@ export function SiteFooter() {
       <QuoteCarousel />
       <div className="relative bg-[linear-gradient(to_bottom,#082944_26%,#0c448a_95%)] px-[5%] pb-14 lg:pb-0">
         <div className="pt-[54px] lg:pt-[calc(var(--u)*54)]"></div>
-        <div className="mx-auto grid grid-cols-2 gap-x-6 gap-y-12 lg:h-[calc(var(--u)*350)] lg:max-w-none lg:grid-cols-[446fr_488fr_424fr_562fr] lg:gap-x-0">
+        <div className="mx-auto grid grid-cols-2 gap-x-6 gap-y-12 lg:max-w-none lg:grid-cols-[934fr_424fr_562fr] lg:gap-x-0 lg:pb-[calc(var(--u)*50)]">
+          <FooterActivities />
           {COLUMNS.map((c) => (
-            <nav key={c.title} aria-label={c.title} className={c.wide ? "col-span-2 lg:col-span-2" : ""}>
+            <nav key={c.title} aria-label={c.title} className="col-span-2 lg:col-span-1">
               <h2 className="text-[16px] font-bold leading-[1.3]">{c.title}</h2>
-              <ul className={`mt-6 lg:mt-[calc(var(--u)*26)] ${c.wide ? "columns-2 gap-x-6 lg:gap-x-0" : ""}`}>
+              <ul className="mt-6 grid grid-flow-col grid-rows-4 justify-start gap-x-10 lg:mt-[calc(var(--u)*26)] lg:gap-x-[calc(var(--u)*50)]">
                 {c.links.map((l) => (
-                  <li key={l.label} className="break-inside-avoid pb-2 lg:pb-[calc(var(--u)*7)]">
+                  <li key={l.label} className="pb-2 lg:pb-[calc(var(--u)*7)]">
                     <a href={l.href} className="inline-block text-[16px] leading-[1.5] underline-offset-4 hover:underline">
                       {l.label}
                     </a>
