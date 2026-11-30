@@ -130,6 +130,7 @@ export function PostView({ post, crumbs: given }: { post: NewsPost; crumbs?: Cru
         )}
 
         <div
+          dir="rtl"
           className="rte-content post-body mx-auto mt-8 max-w-[1100px] text-lg leading-[1.6] text-navy lg:mt-[calc(var(--u)*40)] lg:text-[calc(var(--u)*22)]"
           ref={bodyRef}
           onClick={(e) => {

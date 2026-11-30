@@ -84,13 +84,6 @@ export function HomeHero() {
           >
             אודות הקרן ←
           </FxButton>
-          <FxButton
-            href="/danielle"
-            variant="outline"
-            className={`h-[50px] text-xl lg:h-[calc(var(--u)*50)] ${en ? "lg:min-w-[calc(var(--u)*222)] lg:[&_.fx-label]:px-[calc(var(--u)*24)]" : "lg:w-[calc(var(--u)*222)] lg:[&_.fx-label]:px-0"} lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none`}
-          >
-            הסיפור של דניאלי ←
-          </FxButton>
         </div>
       </div>
 

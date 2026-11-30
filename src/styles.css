@@ -565,3 +565,11 @@ html[data-i18n-pending] body {
 .post-body ul {
   padding-inline-start: 1.6em;
 }
+
+/* Posts keep their own language: every paragraph follows its own direction (Hebrew right, English left), also on the English site */
+.post-body p,
+.post-body h2,
+.post-body li,
+.post-body blockquote {
+  unicode-bidi: plaintext;
+}

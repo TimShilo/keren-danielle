@@ -141,26 +141,26 @@ export function SiteHeader() {
             src="/images/home/svg/logo-text.svg"
             alt=""
             className="absolute block h-full"
-            style={{ insetInlineStart: 0, width: "42.31%", top: 0 }}
+            style={{ left: 0, width: "42.31%", top: 0 }}
           />
           <img
             src="/images/home/svg/logo-heart.svg"
             alt=""
             className={`absolute block transition-opacity duration-300 ${dark ? "opacity-0" : "opacity-100"}`}
-            style={{ insetInlineEnd: 0, width: "51.49%", top: "15%", height: "67.54%" }}
+            style={{ right: 0, width: "51.49%", top: "15%", height: "67.54%" }}
           />
           <img
             src="/images/home/svg/logo-heart-light.svg"
             alt=""
             aria-hidden
             className={`absolute block transition-opacity duration-300 ${dark ? "opacity-100" : "opacity-0"}`}
-            style={{ insetInlineEnd: 0, width: "51.49%", top: "15%", height: "67.54%" }}
+            style={{ right: 0, width: "51.49%", top: "15%", height: "67.54%" }}
           />
         </a>
 
         <nav
           aria-label="תפריט ראשי"
-          className="order-2 hidden flex-1 items-center justify-start gap-[calc(var(--u)*50)] ps-[calc(var(--u)*189)] text-[calc(var(--u)*24)] leading-[1.3] lg:flex"
+          className={`order-2 hidden flex-1 items-center text-[calc(var(--u)*24)] leading-[1.3] lg:flex ${lang === "en" ? "justify-center gap-[calc(var(--u)*40)] px-[calc(var(--u)*40)]" : "justify-start gap-[calc(var(--u)*50)] ps-[calc(var(--u)*189)]"}`}
         >
           {nav.map((n) => (
             <a
