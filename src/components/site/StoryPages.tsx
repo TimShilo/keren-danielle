@@ -33,12 +33,12 @@ const DANIELLE_LINKS = [
 
 function Head({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
   return (
-    <div className="text-center">
-      <Eyebrow className="justify-center">{eyebrow}</Eyebrow>
+    <div>
+      <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className={H2}>
         <FoldHeading text={title} />
       </h2>
-      {intro && <p className="mx-auto mt-6 max-w-[900px] text-lg text-navy lg:text-[calc(var(--u)*24)]">{intro}</p>}
+      {intro && <p className="mt-6 max-w-[900px] text-lg text-navy lg:text-[calc(var(--u)*24)]">{intro}</p>}
     </div>
   );
 }
@@ -149,7 +149,7 @@ function ListPage({
               <>
                 <Head eyebrow={eyebrow} title={heading} {...(intro ? { intro } : {})} />
                 {children}
-                {items.length ? <ItemGrid items={items} onOpen={setOpen} quote={!!quote} /> : !q.isLoading && <p className="mt-10 text-center text-xl">{empty}</p>}
+                {items.length ? <ItemGrid items={items} onOpen={setOpen} quote={!!quote} /> : !q.isLoading && <p className="mt-10 text-xl">{empty}</p>}
               </>
             ),
           },
@@ -207,7 +207,7 @@ export function FriendsPage() {
                     </li>
                   ))}
                 </ul>
-                {!items.length && !q.isLoading && <p className="mt-10 text-center text-xl">התוכן יתווסף בקרוב.</p>}
+                {!items.length && !q.isLoading && <p className="mt-10 text-xl">התוכן יתווסף בקרוב.</p>}
               </>
             ),
           },
@@ -307,7 +307,7 @@ export function MomentsPage() {
             children: (
               <>
                 <Head eyebrow="רגעים וסיפורים" title="הסיפורים מאחורי הרגעים" />
-                {items.length ? <ItemGrid items={items} onOpen={setOpen} /> : !q.isLoading && <p className="mt-10 text-center text-xl">התוכן יתווסף בקרוב.</p>}
+                {items.length ? <ItemGrid items={items} onOpen={setOpen} /> : !q.isLoading && <p className="mt-10 text-xl">התוכן יתווסף בקרוב.</p>}
               </>
             ),
           },
@@ -419,7 +419,7 @@ const BOOKS = [
 
 function BookCard({ b }: { b: (typeof BOOKS)[number] }) {
   return (
-    <div className="flex w-full max-w-[460px] flex-col items-center text-center">
+    <div className="flex w-full max-w-[460px] flex-col items-start text-start">
       <a
         href={`https://www.calameo.com/read/${b.code}`}
         target="_blank"
@@ -460,7 +460,7 @@ export function BookPage() {
             children: (
               <>
                 <Head eyebrow={'על דניאלי ע"ה'} title="דניאלי שלי" intro="הספר לזכרה של דניאלי – אפשר לקרוא אותו בעברית ובפורטוגזית. הקריאה נפתחת בלשונית חדשה." />
-                <div className="mt-12 flex flex-wrap items-start justify-center gap-12 lg:mt-[calc(var(--u)*70)] lg:gap-[calc(var(--u)*100)]">
+                <div className="mt-12 flex flex-wrap items-start justify-start gap-12 lg:mt-[calc(var(--u)*70)] lg:gap-[calc(var(--u)*100)]">
                   {BOOKS.map((b) => (
                     <BookCard key={b.code} b={b} />
                   ))}
@@ -540,9 +540,9 @@ export function PressPage() {
                     </li>
                   ))}
                 </ul>
-                {!all.length && !q.isLoading && <p className="mt-10 text-center text-xl">התוכן יתווסף בקרוב.</p>}
+                {!all.length && !q.isLoading && <p className="mt-10 text-xl">התוכן יתווסף בקרוב.</p>}
                 {shown < all.length && (
-                  <div className="mt-12 flex justify-center">
+                  <div className="mt-12 flex justify-start">
                     <button
                       type="button"
                       onClick={() => setShown((n) => n + PER_PAGE)}

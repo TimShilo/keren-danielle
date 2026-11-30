@@ -459,3 +459,68 @@ html[data-i18n-pending] body {
     opacity: 1;
   }
 }
+
+/* Post pages: text, pictures and video are all aligned to the start (right in Hebrew); media is never wider than the video (640px) */
+.post-body,
+.post-body * {
+  text-align: start !important;
+}
+.post-body iframe,
+.post-body .flex-video,
+.post-body video {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: 0 auto;
+}
+.post-body .flex-video iframe {
+  max-width: 100%;
+}
+.post-body > img,
+.post-body p > img {
+  max-width: min(100%, 427px);
+  margin-inline: 0 auto;
+}
+/* groups of pictures: a 3-column mosaic as wide as the video; with 1–2 pictures they take two of the three columns */
+.post-body .post-gallery {
+  max-width: 640px;
+  margin-block: 1.25rem;
+  margin-inline: 0 auto;
+  column-count: 3;
+  column-gap: 10px;
+}
+.post-body .post-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 10px;
+  break-inside: avoid;
+  border-radius: 10px;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.post-body .post-gallery img:hover {
+  filter: brightness(1.06);
+  transform: scale(0.985);
+}
+.post-body .post-gallery[data-count="1"] {
+  max-width: 427px;
+  column-count: 1;
+}
+.post-body .post-gallery[data-count="2"],
+.post-body .post-gallery[data-count="3"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 10px;
+  max-width: 427px;
+  column-count: auto;
+}
+.post-body .post-gallery[data-count="3"] {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 640px;
+}
+.post-body .post-gallery[data-count="2"] img,
+.post-body .post-gallery[data-count="3"] img {
+  margin: 0;
+}

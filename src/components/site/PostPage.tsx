@@ -1,5 +1,8 @@
 import { ChevronLeft, ChevronRight, Facebook, Link2, MessageCircle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
+import { groupPostImages } from "@/lib/post-html";
 import type { NewsPost } from "@/lib/news-post";
 import { GlowSection } from "./GlowSection";
 import { PageHero, type Crumb } from "./PageHero";
@@ -14,7 +17,7 @@ function SharePanel({ title }: { title: string }) {
   useEffect(() => setUrl(window.location.href), []);
   const u = encodeURIComponent(url);
   return (
-    <div className="flex h-full flex-col justify-between bg-[linear-gradient(to_bottom,#082944_26%,#0c448a_95%)] px-8 py-10 text-center text-white lg:py-[calc(var(--u)*50)] lg:pl-[calc(var(--u)*150)] lg:pr-[calc(var(--u)*50)]">
+    <div className="flex h-full flex-col justify-between bg-[linear-gradient(to_bottom,#082944_26%,#0c448a_95%)] px-8 py-10 text-start text-white lg:py-[calc(var(--u)*50)] lg:pl-[calc(var(--u)*150)] lg:pr-[calc(var(--u)*50)]">
       <h2 className="text-[clamp(26px,5vw,40px)] font-bold leading-[1.15] lg:text-[calc(var(--u)*40)]">{title}</h2>
       <div className="my-8 flex items-center gap-4" aria-hidden>
         <span className="h-0.5 flex-1 bg-white" />
@@ -23,7 +26,7 @@ function SharePanel({ title }: { title: string }) {
       </div>
       <div>
         <p className="text-lg lg:text-[calc(var(--u)*22)]">שיתוף</p>
-        <div className="mt-4 flex items-center justify-center gap-3">
+        <div className="mt-4 flex items-center justify-start gap-3">
           <a className={SHARE_BTN} href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener noreferrer" aria-label="שיתוף בפייסבוק">
             <Facebook className="size-5" />
           </a>
@@ -52,7 +55,50 @@ function SharePanel({ title }: { title: string }) {
   );
 }
 
+/** The pictures of a post, opened large (previous / next / Esc). */
+function PostLightbox({ srcs, index, onClose, onIndex }: { srcs: string[]; index: number; onClose: () => void; onIndex: (i: number) => void }) {
+  const n = srcs.length;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") onIndex((index + 1) % n);
+      if (e.key === "ArrowRight") onIndex((index - 1 + n) % n);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [index, n, onClose, onIndex]);
+  const btn = "absolute grid cursor-pointer place-items-center rounded-full bg-white text-navy transition-transform hover:scale-105";
+  return createPortal(
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[200] grid place-items-center bg-[#05090b]/85 p-4 backdrop-blur-sm" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <img src={srcs[index]} alt="" className="max-h-[88vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl" />
+      <button type="button" aria-label="סגירה" onClick={onClose} className={`${btn} right-4 top-4 size-11`}>
+        <X className="size-5" />
+      </button>
+      {n > 1 && (
+        <>
+          <button type="button" aria-label="התמונה הקודמת" onClick={() => onIndex((index - 1 + n) % n)} className={`${btn} right-4 top-1/2 size-12 -translate-y-1/2 sm:right-8`}>
+            <ChevronRight className="size-6" />
+          </button>
+          <button type="button" aria-label="התמונה הבאה" onClick={() => onIndex((index + 1) % n)} className={`${btn} left-4 top-1/2 size-12 -translate-y-1/2 sm:left-8`}>
+            <ChevronLeft className="size-6" />
+          </button>
+        </>
+      )}
+    </div>,
+    document.body,
+  );
+}
+
 export function PostView({ post, crumbs: given }: { post: NewsPost; crumbs?: Crumb[] }) {
+  const body = useMemo(() => groupPostImages(post.html), [post.html]);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
+  const srcs = useMemo(() => Array.from(body.matchAll(/<img\b[^>]*\bdata-zoom[^>]*>/gi)).map((m) => /src="([^"]*)"/.exec(m[0])?.[1] ?? "").filter(Boolean), [body]);
   const crumbs = given ?? [
     { label: "בית", href: "/" },
     { label: "חדשות ועדכונים", href: "/news" },
@@ -73,7 +119,7 @@ export function PostView({ post, crumbs: given }: { post: NewsPost; crumbs?: Cru
         </div>
 
         {(date || post.sub) && (
-          <p className="mt-10 flex flex-wrap items-center justify-center gap-x-4 text-lg text-navy lg:text-[calc(var(--u)*20)]">
+          <p className="mt-10 flex flex-wrap items-center justify-start gap-x-4 text-lg text-navy lg:text-[calc(var(--u)*20)]">
             {post.sub && (
               <a href={post.sub.href} className="font-bold underline-offset-4 hover:underline">
                 {post.sub.name}
@@ -84,9 +130,18 @@ export function PostView({ post, crumbs: given }: { post: NewsPost; crumbs?: Cru
         )}
 
         <div
-          className="rte-content mx-auto mt-8 max-w-[1100px] text-lg leading-[1.6] text-navy lg:mt-[calc(var(--u)*40)] lg:text-[calc(var(--u)*22)] [&_img]:mx-auto [&_img]:my-6 [&_img]:h-auto [&_img]:max-w-full"
-          dangerouslySetInnerHTML={{ __html: post.html }}
+          className="rte-content post-body mx-auto mt-8 max-w-[1100px] text-lg leading-[1.6] text-navy lg:mt-[calc(var(--u)*40)] lg:text-[calc(var(--u)*22)]"
+          ref={bodyRef}
+          onClick={(e) => {
+            const t = e.target as HTMLElement;
+            if (t.tagName !== "IMG" || !t.hasAttribute("data-zoom")) return;
+            const all = Array.from(bodyRef.current?.querySelectorAll("img[data-zoom]") ?? []);
+            const i = all.indexOf(t);
+            if (i >= 0) setZoom(i);
+          }}
+          dangerouslySetInnerHTML={{ __html: body }}
         />
+        {zoom !== null && srcs.length > 0 && <PostLightbox srcs={srcs} index={Math.min(zoom, srcs.length - 1)} onClose={() => setZoom(null)} onIndex={setZoom} />}
 
         {(post.prev || post.next) && (
           <nav aria-label="חדשות נוספות" className="mx-auto mt-[100px] grid max-w-[1500px] gap-6 sm:grid-cols-[1fr_auto_1fr] sm:gap-0">

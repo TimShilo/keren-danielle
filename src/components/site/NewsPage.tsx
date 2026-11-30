@@ -61,15 +61,15 @@ export function NewsPage() {
             tone: "glow",
             children: (
               <>
-                <div className="text-center">
-                  <Eyebrow className="justify-center">מה חדש?</Eyebrow>
+                <div>
+                  <Eyebrow>מה חדש?</Eyebrow>
                   <h2 className={H2}>
                     <FoldHeading text="חדשות ועדכונים" />
                   </h2>
                 </div>
 
                 <div className="mx-auto mt-10 max-w-[1720px] space-y-4 lg:mt-[calc(var(--u)*50)] lg:space-y-[calc(var(--u)*18)]">
-                  <div role="group" aria-label="סינון לפי פעילות" className="flex flex-wrap items-center justify-center gap-3 lg:gap-[calc(var(--u)*14)]">
+                  <div role="group" aria-label="סינון לפי פעילות" className="flex flex-wrap items-center justify-start gap-3 lg:gap-[calc(var(--u)*14)]">
                     <Chip active={!main} onClick={() => pickMain(null)}>
                       הכל ({posts.length})
                     </Chip>
@@ -80,7 +80,7 @@ export function NewsPage() {
                     ))}
                   </div>
                   {subs.length > 0 && (
-                    <div role="group" aria-label="סינון לפי תת פעילות" className="flex flex-wrap items-center justify-center gap-3 lg:gap-[calc(var(--u)*14)]">
+                    <div role="group" aria-label="סינון לפי תת פעילות" className="flex flex-wrap items-center justify-start gap-3 lg:gap-[calc(var(--u)*14)]">
                       <Chip active={!sub} onClick={() => pickSub(null)}>
                         כל התתי פעילויות
                       </Chip>
@@ -100,9 +100,9 @@ export function NewsPage() {
                     </li>
                   ))}
                 </ul>
-                {!list.length && !q.isLoading && <p className="mt-10 text-center text-xl">אין עדיין חדשות בקטגוריה הזו.</p>}
+                {!list.length && !q.isLoading && <p className="mt-10 text-xl">אין עדיין חדשות בקטגוריה הזו.</p>}
                 {shown < list.length && (
-                  <div className="mt-12 flex justify-center">
+                  <div className="mt-12 flex justify-start">
                     <button
                       type="button"
                       onClick={() => setShown((n) => n + PER_PAGE)}

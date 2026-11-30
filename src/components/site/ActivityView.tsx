@@ -30,7 +30,7 @@ const CARD = "shadow-[4px_4px_9px_rgba(0,0,0,0.25)]";
 const H2 = "mt-4 text-[clamp(36px,8vw,64px)] font-bold leading-none lg:mt-[calc(var(--u)*30)] lg:text-[calc(var(--u)*64)]";
 const PAD = "px-[5%] pb-[100px] pt-[calc(var(--u)*30)]";
 
-function SectionHead({ eyebrow, title, center = true }: { eyebrow: string; title: string; center?: boolean }) {
+function SectionHead({ eyebrow, title, center = false }: { eyebrow: string; title: string; center?: boolean }) {
   return (
     <div className={center ? "text-center" : ""}>
       <Eyebrow className={center ? "justify-center" : ""}>{eyebrow}</Eyebrow>
@@ -59,7 +59,7 @@ function GalleryCard({ g, pageTitle }: { g: GalleryItem; pageTitle: string }) {
 function TeamCard({ m }: { m: TeamMember }) {
   const t = useT();
   return (
-    <li className={`flex flex-col items-center rounded-[25px] bg-white p-6 text-center text-navy transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[4px_12px_22px_rgba(0,0,0,0.25)] ${CARD}`}>
+    <li className={`flex flex-col items-start rounded-[25px] bg-white p-6 text-start text-navy transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[4px_12px_22px_rgba(0,0,0,0.25)] ${CARD}`}>
       {m.image ? (
         <img src={m.image} alt="" loading="lazy" className="size-32 rounded-full object-cover" />
       ) : (
@@ -182,7 +182,7 @@ export function SubActivityView({ page }: { page: SubActivityPage }) {
             itemClassName={`${ITEM} flex`}
           />
         </div>
-        <p className="mt-10 flex justify-center text-center">
+        <p className="mt-10 flex justify-start">
           <FxButton href={page.newsHref} variant="yellow" className="h-[50px] text-xl lg:h-[calc(var(--u)*50)] lg:text-[calc(var(--u)*20)] [&_.fx-label]:leading-none lg:[&_.fx-label]:px-[calc(var(--u)*34)]">
             לכל החדשות והעדכונים ←
           </FxButton>

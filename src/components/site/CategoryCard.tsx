@@ -116,14 +116,14 @@ export function CategoryCard({
       />
 
       {/* title + icon: centred on the card, slides down onto the strip on hover */}
-      <h2 className="absolute inset-x-0 top-1/2 flex h-12 -translate-y-1/2 items-center justify-center gap-3 px-4 text-[28px] font-bold leading-none transition-[top,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:top-[calc(100%-24px)] group-focus-visible:top-[calc(100%-24px)] lg:text-[calc(var(--u)*32)]">
+      <h2 className="absolute inset-x-0 top-1/2 flex h-12 -translate-y-1/2 items-center justify-start gap-3 px-4 text-[28px] font-bold leading-none transition-[top,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:top-[calc(100%-24px)] group-focus-visible:top-[calc(100%-24px)] lg:text-[calc(var(--u)*32)]">
         <Icon aria-hidden className="size-7 shrink-0" />
         {name}
       </h2>
 
       {/* sub-activities under the title (fade out on hover) */}
       {subs.length > 0 && (
-      <ul className="absolute inset-x-0 top-[calc(50%+34px)] flex flex-col items-center gap-1 px-6 text-center text-lg leading-[1.4] transition-[opacity,transform] duration-500 group-hover:translate-y-3 group-hover:opacity-0 group-focus-visible:translate-y-3 group-focus-visible:opacity-0 lg:text-[calc(var(--u)*20)]">
+      <ul className="absolute inset-x-0 top-[calc(50%+34px)] flex flex-col items-start gap-1 px-6 text-start text-lg leading-[1.4] transition-[opacity,transform] duration-500 group-hover:translate-y-3 group-hover:opacity-0 group-focus-visible:translate-y-3 group-focus-visible:opacity-0 lg:text-[calc(var(--u)*20)]">
         {subs.map((s) => (
           <li key={s}>{s}</li>
         ))}

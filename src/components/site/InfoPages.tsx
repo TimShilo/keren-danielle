@@ -47,10 +47,10 @@ const ABOUT_CARDS: Card[] = [
 const HOME: Crumb = { label: "בית", href: "/" };
 const ABOUT: Crumb = { label: "אודות", href: "/about" };
 
-function Head({ eyebrow, title, center = false }: { eyebrow: string; title: string; center?: boolean }) {
+function Head({ eyebrow, title, center: _center = false }: { eyebrow: string; title: string; center?: boolean }) {
   return (
-    <div className={center ? "text-center" : ""}>
-      <Eyebrow className={center ? "justify-center" : ""}>{eyebrow}</Eyebrow>
+    <div>
+      <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className={H2}>
         <FoldHeading text={title} />
       </h2>
@@ -147,7 +147,7 @@ export function DanielleCards({ skip }: { skip?: string }) {
           >
             <img src={c.img} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
-            <span className="absolute inset-x-0 bottom-0 p-4 text-center text-[18px] font-bold leading-[1.15] text-white lg:text-[calc(var(--u)*20)]">{c.label}</span>
+            <span className="absolute inset-x-0 bottom-0 p-4 text-start text-[18px] font-bold leading-[1.15] text-white lg:text-[calc(var(--u)*20)]">{c.label}</span>
           </a>
         </li>
       ))}
@@ -341,7 +341,7 @@ export function FoundationView() {
                   {MEMBERS.map((m) => (
                     <li
                       key={m}
-                      className={`flex flex-col items-center rounded-[25px] bg-white p-6 text-center text-navy transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[4px_12px_22px_rgba(0,0,0,0.25)] ${CARD}`}
+                      className={`flex flex-col items-start rounded-[25px] bg-white p-6 text-start text-navy transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[4px_12px_22px_rgba(0,0,0,0.25)] ${CARD}`}
                     >
                       <span aria-hidden className="grid size-28 place-items-center rounded-full bg-brand-yellow text-5xl font-bold">
                         {initial(m, lang)}

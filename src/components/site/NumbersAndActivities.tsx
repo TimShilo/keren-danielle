@@ -21,8 +21,8 @@ export function NumbersAndActivities() {
       <BirdFlock />
 
       {/* Numbers */}
-      <div className="relative z-10 px-[5%] text-center">
-        <Eyebrow className="justify-center">המספרים מספרים</Eyebrow>
+      <div className="relative z-10 px-[5%]">
+        <Eyebrow>המספרים מספרים</Eyebrow>
         <h2 className="mt-4 text-[clamp(36px,8vw,64px)] font-bold leading-none lg:mt-[calc(var(--u)*30)] lg:text-[calc(var(--u)*64)]">
           <FoldHeading text="המספרים שמאחורי הקרן" />
         </h2>

@@ -154,7 +154,7 @@ export function ActivityPanels({ items = PANELS }: { items?: PanelItem[] }) {
             <div className="absolute inset-0 bg-[rgba(11,67,135,0.7)] transition-opacity duration-[900ms] lg:group-hover:opacity-0 lg:group-focus-visible:opacity-0" />
 
             {/* title on the veil */}
-            <h3 className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-3 px-6 pb-8 text-center text-[28px] font-bold leading-[0.8] transition-[opacity,transform] duration-[900ms] lg:px-[calc(var(--u)*40)] lg:pb-[calc(var(--u)*68)] lg:text-[calc(var(--u)*32)] lg:group-hover:translate-y-4 lg:group-hover:opacity-0 lg:group-focus-visible:translate-y-4 lg:group-focus-visible:opacity-0">
+            <h3 className="absolute inset-x-0 bottom-0 flex items-center justify-start gap-3 px-6 pb-8 text-start text-[28px] font-bold leading-[0.8] transition-[opacity,transform] duration-[900ms] lg:px-[calc(var(--u)*40)] lg:pb-[calc(var(--u)*68)] lg:text-[calc(var(--u)*32)] lg:group-hover:translate-y-4 lg:group-hover:opacity-0 lg:group-focus-visible:translate-y-4 lg:group-focus-visible:opacity-0">
               {(() => {
                 const Icon = p.icon ?? ICONS[p.key as keyof typeof ICONS] ?? TorahIcon;
                 return <Icon aria-hidden className="size-7 shrink-0 lg:size-[calc(var(--u)*34)]" />;
@@ -163,8 +163,8 @@ export function ActivityPanels({ items = PANELS }: { items?: PanelItem[] }) {
             </h3>
 
             {/* white caption (always on mobile, on hover on desktop) */}
-            <div className="absolute inset-x-0 bottom-0 flex translate-y-0 flex-col items-center bg-white px-6 py-5 text-center text-navy transition-[transform,opacity] duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[calc(var(--u)*164)] lg:translate-y-full lg:justify-center lg:px-[calc(var(--u)*50)] lg:py-0 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
-              <p className="flex items-center justify-center gap-3 text-center text-2xl font-bold leading-[0.9] text-brand-blue lg:text-[calc(var(--u)*32)]">
+            <div className="absolute inset-x-0 bottom-0 flex translate-y-0 flex-col items-start bg-white px-6 py-5 text-start text-navy transition-[transform,opacity] duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[calc(var(--u)*164)] lg:translate-y-full lg:justify-center lg:px-[calc(var(--u)*50)] lg:py-0 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
+              <p className="flex items-center justify-start gap-3 text-start text-2xl font-bold leading-[0.9] text-brand-blue lg:text-[calc(var(--u)*32)]">
                 {(() => {
                   const Icon = p.icon ?? ICONS[p.key as keyof typeof ICONS] ?? TorahIcon;
                   return <Icon aria-hidden className="size-6 shrink-0 lg:size-[calc(var(--u)*30)]" />;
