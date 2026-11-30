@@ -70,6 +70,10 @@ export function tidyPostHtml(html: string): string {
     );
     return `<${tag}${clean}>`;
   });
+  // links that leave the site open in a new tab
+  h = h.replace(/<a\b([^>]*\bhref\s*=\s*["']https?:\/\/[^"']+["'][^>]*)>/gi, (m, attrs: string) =>
+    /\btarget\s*=/i.test(attrs) ? m : `<a${attrs} target="_blank" rel="noopener noreferrer">`,
+  );
   // one heading level
   h = h.replace(/<(\/?)h[1-6]\b[^>]*>/gi, (_m, close: string) => `<${close}h2>`);
   // empty paragraphs / headings

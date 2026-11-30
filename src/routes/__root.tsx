@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "../lib/auth";
 import { useLang } from "../lib/i18n";
 import { EnglishLayer } from "../components/site/EnglishLayer";
+import { ExternalLinks } from "../components/site/ExternalLinks";
 
 function NotFoundComponent() {
   return (
@@ -131,6 +132,7 @@ function RootComponent() {
       <AuthProvider>
         <Outlet />
         <EnglishLayer />
+        <ExternalLinks />
       </AuthProvider>
     </QueryClientProvider>
   );
