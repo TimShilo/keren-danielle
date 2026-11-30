@@ -7,14 +7,15 @@ import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/activities/$slug")({
   head: ({ params }) => ({
-    meta: [{ title: `${decodeURIComponent(params.slug).replace(/-/g, " ")} – קרן דניאלי` }],
+    meta: [{ title: /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(params.slug) ? "קרן דניאלי" : `${decodeURIComponent(params.slug).replace(/-/g, " ")} – קרן דניאלי` }],
   }),
   component: ActivityRoute,
 });
 
 /** Shown instantly while the data arrives: the page header is already there, the body is an empty light-blue area. */
 function PageSkeleton({ slug }: { slug: string }) {
-  const title = decodeURIComponent(slug).replace(/-/g, " ");
+  // a post that is still loading is opened by its id: never show the id as a title
+  const title = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(slug) ? "" : decodeURIComponent(slug).replace(/-/g, " ");
   return (
     <>
       <PageHero title={title} crumbs={[{ label: "בית", href: "/" }, { label: "פעילויות", href: "/activities" }, { label: title }]} />

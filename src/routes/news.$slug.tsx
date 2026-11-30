@@ -5,14 +5,15 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { useNewsPost } from "@/lib/news-post";
 
 export const Route = createFileRoute("/news/$slug")({
-  head: ({ params }) => ({ meta: [{ title: `${decodeURIComponent(params.slug).replace(/-/g, " ")} – קרן דניאלי` }] }),
+  head: ({ params }) => ({ meta: [{ title: /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(params.slug) ? "קרן דניאלי" : `${decodeURIComponent(params.slug).replace(/-/g, " ")} – קרן דניאלי` }] }),
   component: NewsRoute,
 });
 
 function NewsRoute() {
   const { slug } = Route.useParams();
   const q = useNewsPost(slug);
-  const title = decodeURIComponent(slug).replace(/-/g, " ");
+  // a post that is still loading is opened by its id: never show the id as a title
+  const title = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(slug) ? "" : decodeURIComponent(slug).replace(/-/g, " ");
   return (
     <SiteShell>
       {q.isLoading ? (
