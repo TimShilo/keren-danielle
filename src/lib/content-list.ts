@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { BOOK_PICTURES } from "@/lib/book-pictures";
 import { mediaUrl } from "@/lib/media";
 import { strip } from "@/lib/home-feed";
 
@@ -29,7 +30,7 @@ async function fetchList(type: string): Promise<ListItem[]> {
   const { data } = await supabase
     .from("content_items")
     .select(
-      "id,title,slug,body_html,excerpt,item_date,sort_order,featured:media!featured_media_id(storage_path),content_media(sort_order,role,caption,media(storage_path))",
+      "id,title,slug,body_html,excerpt,item_date,sort_order,data,featured:media!featured_media_id(storage_path),content_media(sort_order,role,caption,media(storage_path))",
     )
     .eq("type", type)
     .eq("status", "published")
@@ -44,6 +45,8 @@ async function fetchList(type: string): Promise<ListItem[]> {
       .map((g) => ({ src: mediaUrl(path(g["media"])), caption: str(g["caption"]) }));
     const feat = path(r["featured"]);
     const inBody = /<img[^>]+src="([^"]+)"/i.exec(html)?.[1] ?? "";
+    const wp = String(((r["data"] ?? {}) as Row)["wp_id"] ?? "");
+    const pic = type === "book" ? (BOOK_PICTURES[str(r["id"])] ?? BOOK_PICTURES[wp]) : undefined;
     return {
       id: str(r["id"]),
       slug: str(r["slug"]),
@@ -51,8 +54,8 @@ async function fetchList(type: string): Promise<ListItem[]> {
       html,
       excerpt: (str(r["excerpt"]) || strip(html)).slice(0, 220),
       date: str(r["item_date"]),
-      image: feat ? mediaUrl(feat) : (gallery[0]?.src ?? inBody),
-      gallery,
+      image: pic ? pic.cover : feat ? mediaUrl(feat) : (gallery[0]?.src ?? inBody),
+      gallery: pic ? [{ src: pic.cover, caption: "" }, ...(pic.page ? [{ src: pic.page, caption: "" }] : [])] : gallery,
     };
   });
 }

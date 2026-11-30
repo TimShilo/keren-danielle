@@ -86,7 +86,7 @@ function ItemDialog({ item, onClose }: { item: ListItem | null; onClose: () => v
 }
 
 /** A grid of cards; a click opens the full text (and photos) in a dialog. */
-function ItemGrid({ items, onOpen, quote = false }: { items: ListItem[]; onOpen: (i: ListItem) => void; quote?: boolean }) {
+function ItemGrid({ items, onOpen, quote = false, contain = false }: { items: ListItem[]; onOpen: (i: ListItem) => void; quote?: boolean; contain?: boolean }) {
   return (
     <ul className="mx-auto mt-10 grid max-w-[1500px] grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-[calc(var(--u)*50)] lg:grid-cols-3 lg:gap-[calc(var(--u)*30)]">
       {items.map((it) => (
@@ -96,7 +96,15 @@ function ItemGrid({ items, onOpen, quote = false }: { items: ListItem[]; onOpen:
             onClick={() => onOpen(it)}
             className={`group flex w-full cursor-pointer flex-col overflow-hidden rounded-[25px] bg-white text-start text-navy transition-transform duration-300 hover:-translate-y-1 ${CARD}`}
           >
-            {it.image && !quote && <img src={it.image} alt="" loading="lazy" className="aspect-[414/290] w-full object-cover" />}
+            {it.image && !quote && contain ? (
+              // a book cover: shown whole (never cropped or blown up) in front of a soft blurred copy of itself
+              <span className="relative block aspect-[414/290] w-full overflow-hidden bg-[#eef3f8]">
+                <img src={it.image} alt="" aria-hidden loading="lazy" className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-xl" />
+                <img src={it.image} alt={it.title} loading="lazy" className="relative size-full object-contain p-3 drop-shadow-[0_6px_14px_rgba(0,0,0,0.28)]" />
+              </span>
+            ) : (
+              it.image && !quote && <img src={it.image} alt="" loading="lazy" className="aspect-[414/290] w-full object-cover" />
+            )}
             <span className="flex flex-1 flex-col p-6">
               {it.date && <span className="text-base text-navy/70">{new Date(it.date).toLocaleDateString("he-IL")}</span>}
               <span className={`line-clamp-3 font-bold leading-[1.2] ${quote ? "text-[24px]" : "text-[22px]"}`}>{it.title}</span>
@@ -149,7 +157,7 @@ function ListPage({
               <>
                 <Head eyebrow={eyebrow} title={heading} {...(intro ? { intro } : {})} />
                 {children}
-                {items.length ? <ItemGrid items={items} onOpen={setOpen} quote={!!quote} /> : !q.isLoading && <p className="mt-10 text-xl">{empty}</p>}
+                {items.length ? <ItemGrid items={items} onOpen={setOpen} quote={!!quote} contain={type === "book"} /> : !q.isLoading && <p className="mt-10 text-xl">{empty}</p>}
               </>
             ),
           },
