@@ -54,3 +54,25 @@ export function groupPostImages(html: string): string {
   parts.push(html.slice(last));
   return parts.join("");
 }
+
+/**
+ * One look for every post: the inline styling that came from the old editor (font sizes, fonts, colours, alignment, spans, <font>)
+ * is removed, every heading level becomes the same heading, empty paragraphs go away. The page styles then do the rest.
+ */
+export function tidyPostHtml(html: string): string {
+  if (!html) return html;
+  let h = html;
+  h = h.replace(/<\/?font\b[^>]*>/gi, "").replace(/<\/?span\b[^>]*>/gi, "");
+  // inline styling and presentational attributes (pictures and video keep their size attributes)
+  h = h.replace(/<(?!img\b|iframe\b|video\b|source\b)([a-z][a-z0-9]*)\b([^>]*)>/gi, (m, tag: string, attrs: string) => {
+    const clean = attrs.replace(/\s(style|align|face|size|color|bgcolor|width|height|class|id|dir|lang)\s*=\s*("[^"]*"|'[^']*')/gi, (a: string, n: string) =>
+      /^(class)$/i.test(n) && /flex-video|wp-block-image/.test(a) ? a : "",
+    );
+    return `<${tag}${clean}>`;
+  });
+  // one heading level
+  h = h.replace(/<(\/?)h[1-6]\b[^>]*>/gi, (_m, close: string) => `<${close}h2>`);
+  // empty paragraphs / headings
+  h = h.replace(/<(p|h2|div)\b[^>]*>(?:\s|&nbsp;|\u00a0|<br\s*\/?>)*<\/\1>/gi, "");
+  return h;
+}

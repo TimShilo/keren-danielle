@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, Facebook, Link2, MessageCircle } from "lucid
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { groupPostImages } from "@/lib/post-html";
+import { groupPostImages, tidyPostHtml } from "@/lib/post-html";
 import type { NewsPost } from "@/lib/news-post";
 import { GlowSection } from "./GlowSection";
 import { PageHero, type Crumb } from "./PageHero";
@@ -95,7 +95,7 @@ function PostLightbox({ srcs, index, onClose, onIndex }: { srcs: string[]; index
 }
 
 export function PostView({ post, crumbs: given }: { post: NewsPost; crumbs?: Crumb[] }) {
-  const body = useMemo(() => groupPostImages(post.html), [post.html]);
+  const body = useMemo(() => groupPostImages(tidyPostHtml(post.html)), [post.html]);
   const bodyRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState<number | null>(null);
   const srcs = useMemo(() => Array.from(body.matchAll(/<img\b[^>]*\bdata-zoom[^>]*>/gi)).map((m) => /src="([^"]*)"/.exec(m[0])?.[1] ?? "").filter(Boolean), [body]);
