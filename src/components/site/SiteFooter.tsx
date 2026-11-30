@@ -14,10 +14,10 @@ const COLUMNS = [
       { label: "פעילויות", href: "/activities" },
       { label: "פרס דניאלי", href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99" },
       { label: "כתבו עלינו", href: "/press" },
-      { label: "אירועים", href: "/events" },
+      { label: "חדשות ועדכונים", href: "/news" },
       { label: "צור קשר", href: "/contact" },
       { label: "ראו אור", href: "/published" },
-      { label: "חדשות ועדכונים", href: "/news" },
+      { label: "אירועים", href: "/events" },
     ],
   },
 ];

@@ -30,7 +30,7 @@ export const ABOUT_GROUPS: MenuGroup[] = [
 ];
 
 export const MORE_GROUPS: MenuGroup[] = [
-  { title: "עוד באתר", href: "#", links: [{ label: "ראו אור", href: "/published" }, { label: "חדשות ועדכונים", href: "/news" }] },
+  { title: "עוד באתר", href: "#", links: [{ label: "ראו אור", href: "/published" }, { label: "אירועים", href: "/events" }] },
 ];
 
 const norm = (x: string) => {

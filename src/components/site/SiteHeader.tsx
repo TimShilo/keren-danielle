@@ -12,7 +12,7 @@ const NAV: { label: string; href: string; panel?: PanelKey; noLang?: boolean }[]
   { label: "פעילויות", href: "/activities", panel: "activities" },
   { label: "פרס דניאלי", href: "/activities/%D7%A4%D7%A8%D7%A1-%D7%93%D7%A0%D7%99%D7%90%D7%9C%D7%99" },
   { label: "כתבו עלינו", href: "/press" },
-  { label: "אירועים", href: "/events" },
+  { label: "חדשות ועדכונים", href: "/news" },
   { label: "צור קשר", href: "/contact" },
   { label: "עוד...", href: "#", panel: "more" },
   { label: "EN", href: "/en" },
@@ -172,7 +172,7 @@ export function SiteHeader() {
               aria-haspopup={n.panel ? "true" : undefined}
               aria-expanded={n.panel ? panel === n.panel : undefined}
               className={`whitespace-nowrap transition-colors duration-300 hover:text-brand-yellow focus-visible:text-brand-yellow ${
-                isActive(n.href) || (n.panel && panel === n.panel) ? "text-brand-yellow" : ""
+                isActive(n.href) || (n.panel && panel === n.panel) || (n.panel === "more" && (isActive("/events") || isActive("/published"))) ? "text-brand-yellow" : ""
               }`}
             >
               {n.label}
@@ -256,8 +256,8 @@ export function SiteHeader() {
           <a href="/published" className={`border-b border-navy/10 py-3 ${isActive("/published") ? "text-[#b89400]" : ""}`}>
             ראו אור
           </a>
-          <a href="/news" className={`border-b border-navy/10 py-3 last:border-0 ${isActive("/news") ? "text-[#b89400]" : ""}`}>
-            חדשות ועדכונים
+          <a href="/events" className={`border-b border-navy/10 py-3 last:border-0 ${isActive("/events") ? "text-[#b89400]" : ""}`}>
+            אירועים
           </a>
         </nav>
       )}
