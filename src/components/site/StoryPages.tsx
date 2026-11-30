@@ -217,7 +217,7 @@ export function FriendsPage() {
     </>
   );
 }
-const MOMENT_PHOTOS = [7, 1, 20, 14, 19, 22, 8, 12, 21, 16, 3, 23, 15, 10, 13, 24, 17, 2, 9, 18, 5, 4, 11, 6, ...Array.from({ length: 120 }, (_, i) => 25 + i)].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
+const MOMENT_PHOTOS = [7, 1, 20, 14, 19, 22, 8, 12, 21, 16, 3, 23, 15, 13, 24, 17, 2, 9, 18, 5, 4, 11, 6, ...Array.from({ length: 120 }, (_, i) => 25 + i)].map((n) => ({ src: `/images/moments/m-${n}.webp`, alt: "דניאלי – רגע מחייה" }));
 
 /** Pager under the stack: arrows, "03 / 19" and a row of dashes (the current one yellow). */
 function StackPager({ total, current, controls }: { total: number; current: number; controls: React.MutableRefObject<StackControls | null> }) {
