@@ -42,7 +42,7 @@ const CONTENT_NAV = [
   { slug: "creations", label: "יצירות של דניאלי", icon: Palette },
   { slug: "moments", label: "רגעים מחייה", icon: Camera },
   { slug: "publications", label: "פרסומים לזכרה", icon: Library },
-  { slug: "pages", label: "עמודים", icon: FileText },
+  { slug: "pages", label: "עמודי תוכן (ספר ועוד)", icon: FileText },
 ] as const;
 
 function Count({ n }: { n: number | undefined }) {
@@ -146,6 +146,13 @@ export function AdminLayout() {
           </Link>
           <div className="mb-1 mt-3 px-4 text-[11px] font-medium text-sidebar-foreground/45">תוכן</div>
           <Link
+            to="/admin/pages"
+            className={linkClass}
+            activeProps={{ className: cn(linkClass, activeClass) }}
+          >
+            <FileText className="size-5" /> עריכת עמודי האתר
+          </Link>
+          <Link
             to="/admin/parent-activities"
             className={linkClass}
             activeProps={{ className: cn(linkClass, activeClass) }}
@@ -174,13 +181,6 @@ export function AdminLayout() {
               />
             </Link>
           ))}
-          <Link
-            to="/admin/pages"
-            className={linkClass}
-            activeProps={{ className: cn(linkClass, activeClass) }}
-          >
-            <FileText className="size-5" /> עריכת עמודים
-          </Link>
           <div className="mb-1 mt-3 px-4 text-[11px] font-medium text-sidebar-foreground/45">ניהול</div>
           <Link
             to="/admin/videos"

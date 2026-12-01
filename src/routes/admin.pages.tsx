@@ -8,6 +8,7 @@ import { EN } from "@/i18n/en";
 import { TEXT_INDEX, TEXT_PAGES, type TextPageMeta } from "@/i18n/text-index";
 import { PageTitle, PrimaryButton, inputClass } from "@/components/admin/ui";
 import { norm } from "@/lib/i18n";
+import { SetupNotice } from "@/components/admin/SetupNotice";
 import { fetchOverrides, overridesQuery, type Overrides } from "@/lib/text-overrides";
 
 export const Route = createFileRoute("/admin/pages")({
@@ -38,14 +39,30 @@ const BLURB: Record<string, string> = {
 
 function PagesScreen() {
   const { page } = Route.useSearch();
+  // are the database tables of this feature there? (a missing table answers with an error)
+  const setup = useQuery({
+    queryKey: ["site-texts-setup"],
+    retry: false,
+    staleTime: 0,
+    queryFn: async () => {
+      const { error } = await supabase.from("site_texts" as never).select("lang").limit(1);
+      return !error;
+    },
+  });
   const chosen = TEXT_PAGES.find((p) => p.id === page);
   if (chosen) return <Editor page={chosen} />;
   return (
     <div>
       <PageTitle>עריכת עמודים</PageTitle>
+      {setup.data === false && (
+        <div className="mb-6">
+          <SetupNotice what="texts" />
+        </div>
+      )}
       <div className="mb-6 rounded-2xl bg-secondary px-5 py-4 text-sm">
         בוחרים עמוד ועורכים את הטקסטים שלו, בעברית ובאנגלית. שינוי מופיע באתר מיד, וטקסט שמחזירים ל"מקורי" חוזר למה שכתוב בעמוד. פוסטים, פעילויות, גלריות וסרטונים נערכים במסכים שלהם.
       </div>
+      <div className="mb-4 text-sm text-muted-foreground">כאן כל עמודי האתר ({TEXT_PAGES.length}). הקישורים לעמודי התוכן הנוספים (למשל עמוד הספר) נמצאים בתחתית.</div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {TEXT_PAGES.map((p) => (
           <Link key={p.id} to="/admin/pages" search={{ page: p.id }} className="rounded-2xl bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
@@ -54,6 +71,13 @@ function PagesScreen() {
             <div className="mt-3 text-xs text-muted-foreground">{TEXT_INDEX.filter((t) => t.p.includes(p.id)).length} טקסטים</div>
           </Link>
         ))}
+      </div>
+      <div className="mt-8 rounded-2xl bg-card p-5 shadow-sm">
+        <div className="font-bold">עמודי תוכן נוספים</div>
+        <p className="mt-1 text-sm text-muted-foreground">עמודים שהתוכן שלהם שמור כפריטים (טקסט עשיר, תמונות): עורכים אותם ברשימת "עמודי תוכן".</p>
+        <Link to="/admin/content/$type" params={{ type: "pages" }} className="mt-3 inline-block rounded-xl border px-4 py-2 text-sm font-medium hover:bg-accent">
+          פתיחת רשימת עמודי התוכן
+        </Link>
       </div>
     </div>
   );

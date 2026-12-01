@@ -5,6 +5,7 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, Res
 import { Eye, Globe, Mail, MousePointerClick, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { setTrackingOff, trackingOff } from "@/lib/track";
+import { SetupNotice } from "@/components/admin/SetupNotice";
 
 export const Route = createFileRoute("/admin/stats")({ component: StatsPage });
 
@@ -202,9 +203,7 @@ function StatsPage() {
       <div className="-mt-9 flex flex-col gap-3 px-4 md:px-10">
         {q.isLoading && <p className="rounded-xl bg-white p-3 text-[#5d7894]">טוען...</p>}
         {q.isError && (
-          <p className="rounded-xl bg-white p-3 text-[#c0392b]">
-            לא הצלחנו לטעון את הנתונים. ייתכן שסקריפט ה-SQL של הסטטיסטיקות (supabase/migrations/20261201100000_site_stats.sql) עדיין לא הורץ.
-          </p>
+          <SetupNotice what="stats" />
         )}
 
         {s && (
