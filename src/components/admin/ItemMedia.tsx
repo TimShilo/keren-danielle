@@ -55,12 +55,14 @@ const Section = ({
   title,
   children,
   action,
+  id,
 }: {
   title: string;
   children: React.ReactNode;
   action?: React.ReactNode;
+  id?: string;
 }) => (
-  <section className="space-y-3 rounded-2xl border bg-card p-4">
+  <section id={id} className="scroll-mt-4 space-y-3 rounded-2xl border bg-card p-4">
     <div className="flex items-center justify-between gap-3">
       <h3 className="text-base font-bold">{title}</h3>
       {action}
@@ -181,6 +183,7 @@ export function ItemMedia({
 
       {/* 2. image gallery (unlimited, each with a title and text) */}
       <Section
+        id="sec-gallery"
         title={`גלריית תמונות (${gallery.length})`}
         action={
           <GhostButton type="button" onClick={() => setPicker("gallery")}>
@@ -262,6 +265,7 @@ export function ItemMedia({
 
       {/* 3. video gallery (each with a title) */}
       <Section
+        id="sec-videos"
         title={`גלריית וידאו (${videos.length})`}
         action={
           <GhostButton

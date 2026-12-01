@@ -21,6 +21,7 @@ import {
   LogOut,
   KeyRound,
   Loader2,
+  BarChart3,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
@@ -152,6 +153,13 @@ export function AdminLayout() {
             <LayoutGrid className="size-5" /> פעילויות ראשיות
             <Count n={counts.data?.parents} />
           </Link>
+          <Link
+            to="/admin/activities"
+            className={linkClass}
+            activeProps={{ className: cn(linkClass, activeClass) }}
+          >
+            <ImageIcon className="size-5" /> תוכן לתתי פעילויות
+          </Link>
           {CONTENT_NAV.map(({ slug, label, icon: Icon }) => (
             <Link
               key={slug}
@@ -166,6 +174,13 @@ export function AdminLayout() {
               />
             </Link>
           ))}
+          <Link
+            to="/admin/pages"
+            className={linkClass}
+            activeProps={{ className: cn(linkClass, activeClass) }}
+          >
+            <FileText className="size-5" /> עריכת עמודים
+          </Link>
           <div className="mb-1 mt-3 px-4 text-[11px] font-medium text-sidebar-foreground/45">ניהול</div>
           <Link
             to="/admin/videos"
@@ -181,6 +196,13 @@ export function AdminLayout() {
             activeProps={{ className: cn(linkClass, activeClass) }}
           >
             <ImageIcon className="size-5" /> מדיה <Count n={counts.data?.media} />
+          </Link>
+          <Link
+            to="/admin/stats"
+            className={linkClass}
+            activeProps={{ className: cn(linkClass, activeClass) }}
+          >
+            <BarChart3 className="size-5" /> סטטיסטיקות
           </Link>
           {isAdmin && (
             <Link

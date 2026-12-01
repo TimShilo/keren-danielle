@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,6 +17,8 @@ import { AuthProvider } from "../lib/auth";
 import { useLang } from "../lib/i18n";
 import { EnglishLayer } from "../components/site/EnglishLayer";
 import { ExternalLinks } from "../components/site/ExternalLinks";
+import { trackClicks, trackView } from "../lib/track";
+import { overridesQuery } from "../lib/text-overrides";
 
 function NotFoundComponent() {
   return (
@@ -78,6 +81,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // the texts edited in the admin are loaded before the page renders (also on the server), so there is no flash of the old text
+  beforeLoad: async ({ context }) => {
+    try {
+      await context.queryClient.ensureQueryData(overridesQuery);
+    } catch {
+      /* the site works without them */
+    }
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -125,6 +136,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.publicHref.split("?")[0] ?? "/" });
+  useEffect(() => {
+    trackView(pathname);
+  }, [pathname]);
+  useEffect(() => trackClicks(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

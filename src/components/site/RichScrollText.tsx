@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { loadGsap } from "@/lib/gsap";
 import { translateHtml, useLang } from "@/lib/i18n";
+import { useOverrides } from "@/lib/text-overrides";
 
 const LATIN = /^[A-Za-z0-9@#&+._:/%'"’,\-–—()]+$/;
 
@@ -56,6 +57,7 @@ export function RichScrollText({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const lang = useLang();
+  useOverrides();
   const html = translateHtml(htmlProp, lang);
 
   useEffect(() => {

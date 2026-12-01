@@ -22,10 +22,13 @@ import { Route as AboutHonorRouteImport } from './routes/about.honor'
 import { Route as ActivitiesIndexRouteImport } from './routes/activities.index'
 import { Route as ActivitiesSlugRouteImport } from './routes/activities.$slug'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminActivitiesRouteImport } from './routes/admin.activities'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as AdminMediaRouteImport } from './routes/admin.media'
+import { Route as AdminPagesRouteImport } from './routes/admin.pages'
 import { Route as AdminParentActivitiesRouteImport } from './routes/admin.parent-activities'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminStatsRouteImport } from './routes/admin.stats'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as AdminVideosRouteImport } from './routes/admin.videos'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
@@ -107,6 +110,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminActivitiesRoute = AdminActivitiesRouteImport.update({
+  id: '/activities',
+  path: '/activities',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
   id: '/categories',
   path: '/categories',
@@ -117,6 +125,11 @@ const AdminMediaRoute = AdminMediaRouteImport.update({
   path: '/media',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPagesRoute = AdminPagesRouteImport.update({
+  id: '/pages',
+  path: '/pages',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminParentActivitiesRoute = AdminParentActivitiesRouteImport.update({
   id: '/parent-activities',
   path: '/parent-activities',
@@ -125,6 +138,11 @@ const AdminParentActivitiesRoute = AdminParentActivitiesRouteImport.update({
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStatsRoute = AdminStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
@@ -214,10 +232,13 @@ export interface FileRoutesByFullPath {
   '/about/foundation': typeof AboutFoundationRoute
   '/about/honor': typeof AboutHonorRoute
   '/activities/$slug': typeof ActivitiesSlugRoute
+  '/admin/activities': typeof AdminActivitiesRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/media': typeof AdminMediaRoute
+  '/admin/pages': typeof AdminPagesRoute
   '/admin/parent-activities': typeof AdminParentActivitiesRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/stats': typeof AdminStatsRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/videos': typeof AdminVideosRoute
   '/admin/login': typeof AdminLoginRoute
@@ -247,10 +268,13 @@ export interface FileRoutesByTo {
   '/about/foundation': typeof AboutFoundationRoute
   '/about/honor': typeof AboutHonorRoute
   '/activities/$slug': typeof ActivitiesSlugRoute
+  '/admin/activities': typeof AdminActivitiesRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/media': typeof AdminMediaRoute
+  '/admin/pages': typeof AdminPagesRoute
   '/admin/parent-activities': typeof AdminParentActivitiesRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/stats': typeof AdminStatsRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/videos': typeof AdminVideosRoute
   '/admin/login': typeof AdminLoginRoute
@@ -282,10 +306,13 @@ export interface FileRoutesById {
   '/about/foundation': typeof AboutFoundationRoute
   '/about/honor': typeof AboutHonorRoute
   '/activities/$slug': typeof ActivitiesSlugRoute
+  '/admin/activities': typeof AdminActivitiesRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/media': typeof AdminMediaRoute
+  '/admin/pages': typeof AdminPagesRoute
   '/admin/parent-activities': typeof AdminParentActivitiesRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/stats': typeof AdminStatsRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/videos': typeof AdminVideosRoute
   '/admin_/login': typeof AdminLoginRoute
@@ -318,10 +345,13 @@ export interface FileRouteTypes {
     | '/about/foundation'
     | '/about/honor'
     | '/activities/$slug'
+    | '/admin/activities'
     | '/admin/categories'
     | '/admin/media'
+    | '/admin/pages'
     | '/admin/parent-activities'
     | '/admin/settings'
+    | '/admin/stats'
     | '/admin/users'
     | '/admin/videos'
     | '/admin/login'
@@ -351,10 +381,13 @@ export interface FileRouteTypes {
     | '/about/foundation'
     | '/about/honor'
     | '/activities/$slug'
+    | '/admin/activities'
     | '/admin/categories'
     | '/admin/media'
+    | '/admin/pages'
     | '/admin/parent-activities'
     | '/admin/settings'
+    | '/admin/stats'
     | '/admin/users'
     | '/admin/videos'
     | '/admin/login'
@@ -385,10 +418,13 @@ export interface FileRouteTypes {
     | '/about/foundation'
     | '/about/honor'
     | '/activities/$slug'
+    | '/admin/activities'
     | '/admin/categories'
     | '/admin/media'
+    | '/admin/pages'
     | '/admin/parent-activities'
     | '/admin/settings'
+    | '/admin/stats'
     | '/admin/users'
     | '/admin/videos'
     | '/admin_/login'
@@ -529,6 +565,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/activities': {
+      id: '/admin/activities'
+      path: '/activities'
+      fullPath: '/admin/activities'
+      preLoaderRoute: typeof AdminActivitiesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/categories': {
       id: '/admin/categories'
       path: '/categories'
@@ -543,6 +586,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminMediaRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/pages': {
+      id: '/admin/pages'
+      path: '/pages'
+      fullPath: '/admin/pages'
+      preLoaderRoute: typeof AdminPagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/parent-activities': {
       id: '/admin/parent-activities'
       path: '/parent-activities'
@@ -555,6 +605,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/admin/settings'
       preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/stats': {
+      id: '/admin/stats'
+      path: '/stats'
+      fullPath: '/admin/stats'
+      preLoaderRoute: typeof AdminStatsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/users': {
@@ -666,10 +723,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminActivitiesRoute: typeof AdminActivitiesRoute
   AdminCategoriesRoute: typeof AdminCategoriesRoute
   AdminMediaRoute: typeof AdminMediaRoute
+  AdminPagesRoute: typeof AdminPagesRoute
   AdminParentActivitiesRoute: typeof AdminParentActivitiesRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStatsRoute: typeof AdminStatsRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminVideosRoute: typeof AdminVideosRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -677,10 +737,13 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminActivitiesRoute: AdminActivitiesRoute,
   AdminCategoriesRoute: AdminCategoriesRoute,
   AdminMediaRoute: AdminMediaRoute,
+  AdminPagesRoute: AdminPagesRoute,
   AdminParentActivitiesRoute: AdminParentActivitiesRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminStatsRoute: AdminStatsRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminVideosRoute: AdminVideosRoute,
   AdminIndexRoute: AdminIndexRoute,

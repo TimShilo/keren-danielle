@@ -22,6 +22,10 @@ interface Props {
   item: ContentItem | null;
   categories: Category[];
   onClose: () => void;
+  /** a new item starts in this category (used when adding news from an activity) */
+  defaultCategoryId?: string | undefined;
+  /** scroll to this section when the editor opens */
+  focus?: "gallery" | "videos" | undefined;
 }
 
 function safeParse(text: string): Record<string, unknown> {
@@ -33,11 +37,11 @@ function safeParse(text: string): Record<string, unknown> {
   }
 }
 
-export function ItemEditor({ typeMeta, item, categories, onClose }: Props) {
+export function ItemEditor({ typeMeta, item, categories, onClose, defaultCategoryId, focus }: Props) {
   const qc = useQueryClient();
   const [title, setTitle] = useState(item?.title ?? "");
   const [date, setDate] = useState(item?.item_date ?? "");
-  const [categoryId, setCategoryId] = useState(item?.category_id ?? "");
+  const [categoryId, setCategoryId] = useState(item?.category_id ?? defaultCategoryId ?? "");
   const mainId = mainOf(categories, categoryId || null)?.id ?? "";
   const [status, setStatus] = useState<ContentItem["status"]>(item?.status ?? "draft");
   const [externalUrl, setExternalUrl] = useState(item?.external_url ?? "");
@@ -150,9 +154,23 @@ export function ItemEditor({ typeMeta, item, categories, onClose }: Props) {
     setTeam(existing.data.t.map((r) => ({ key: r.id, name: r.name, role: r.role ?? "" })));
   }, [existing.data]);
 
+  // opened from the activities screen with "add photos" / "add video": jump to that section
+  useEffect(() => {
+    if (!focus) return;
+    const t = window.setTimeout(() => document.getElementById(focus === "gallery" ? "sec-gallery" : "sec-videos")?.scrollIntoView({ behavior: "smooth", block: "start" }), 600);
+    return () => window.clearTimeout(t);
+  }, [focus]);
+
   const save = useMutation({
     mutationFn: async () => {
       const data = safeParse(dataText);
+      if (typeMeta.type === "activity") {
+        // photos or videos were added: make sure the page shows those sections
+        const layout = { ...((data["layout"] as Record<string, unknown> | undefined) ?? {}) };
+        if (gallery.length) layout["gallery_switcher"] = "true";
+        if (videos.some((v) => v.url.trim())) layout["video_switcher"] = "true";
+        data["layout"] = layout;
+      }
       let parent: string | null = null;
       if (typeValue === "news" && categoryId) {
         const { data: page } = await supabase

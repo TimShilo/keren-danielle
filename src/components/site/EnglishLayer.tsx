@@ -2,10 +2,13 @@ import { useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { EN } from "@/i18n/en";
 import { norm, useLang } from "@/lib/i18n";
+import { useOverrides } from "@/lib/text-overrides";
 
 const ATTRS = ["alt", "aria-label", "placeholder", "title"] as const;
 const SKIP = "script,style,noscript,textarea,[data-no-i18n],[contenteditable='true']";
-const HTML_KEYS = Object.keys(EN).filter((k) => /<[a-z]/i.test(k));
+
+// remember the original of every text we replaced, so a text edited later (or a language change) starts from the original
+const done = new WeakMap<Text, { base: string; out: string }>();
 
 /**
  * English site: the page is built from Hebrew text, this layer swaps every known piece of UI text for its English
@@ -15,20 +18,32 @@ const HTML_KEYS = Object.keys(EN).filter((k) => /<[a-z]/i.test(k));
 export function EnglishLayer() {
   const lang = useLang();
   const href = useRouterState({ select: (s) => s.location.publicHref });
+  const ov = useOverrides();
   useEffect(() => {
-    if (lang !== "en") return;
+    // English: the whole page is translated; Hebrew: only the texts that were edited in the admin are swapped
+    if (lang !== "en" && !Object.keys(ov.he).length) return;
+    const look = (k: string): string | undefined => (lang === "en" ? (ov.en[k] ?? EN[k]) : ov.he[k]);
     const root = document.documentElement;
-    root.lang = "en";
-    root.dir = "ltr";
+    if (lang === "en") {
+      root.lang = "en";
+      root.dir = "ltr";
+    }
 
     const tText = (node: Text) => {
       const raw = node.nodeValue ?? "";
-      if (!/[֐-׿]/.test(raw)) return;
-      const en = EN[norm(raw)];
+      const prev = done.get(node);
+      const base = prev && prev.out === raw ? prev.base : raw; // unchanged since our replacement → still the same original
+      if (!/[֐-׿]/.test(base)) return;
+      const en = look(norm(base));
       if (en) {
-        const lead = /^\s/.test(raw) ? " " : "";
-        const trail = /\s$/.test(raw) ? " " : "";
-        node.nodeValue = lead + en + trail;
+        const lead = /^\s/.test(base) ? " " : "";
+        const trail = /\s$/.test(base) ? " " : "";
+        const out = lead + en + trail;
+        if (raw !== out) node.nodeValue = out;
+        done.set(node, { base, out });
+      } else if (prev && prev.out === raw && raw !== base) {
+        node.nodeValue = base; // the edit was removed: back to the original
+        done.delete(node);
       }
     };
     const pass = (scope: ParentNode) => {
@@ -36,7 +51,7 @@ export function EnglishLayer() {
       for (const el of scope.querySelectorAll<HTMLElement>(":is(p,li,h1,h2,h3,span,div):has(> strong, > br, > em)")) {
         if (el.closest(SKIP) || !/[֐-׿]/.test(el.textContent ?? "")) continue;
         const key = norm(el.innerHTML);
-        const en = HTML_KEYS.length ? EN[key] : undefined;
+        const en = look(key);
         if (en) el.innerHTML = en;
       }
       const w = document.createTreeWalker(scope as Node, NodeFilter.SHOW_TEXT, {
@@ -48,17 +63,17 @@ export function EnglishLayer() {
         for (const a of ATTRS) {
           const v = el.getAttribute(a);
           if (v && /[֐-׿]/.test(v)) {
-            const en = EN[norm(v)];
+            const en = look(norm(v));
             if (en) el.setAttribute(a, en);
           }
         }
       }
-      for (const a of scope.querySelectorAll<HTMLAnchorElement>('a[href^="/"]:not([data-no-lang])')) {
+      if (lang === "en") for (const a of scope.querySelectorAll<HTMLAnchorElement>('a[href^="/"]:not([data-no-lang])')) {
         const h = a.getAttribute("href") ?? "";
         if (h.startsWith("//") || h === "/en" || h.startsWith("/en/") || h.startsWith("/admin") || /\.[a-z0-9]{2,5}($|\?)/i.test(h)) continue;
         a.setAttribute("href", `/en${h === "/" ? "" : h}`);
       }
-      const title = EN[norm(document.title)];
+      const title = look(norm(document.title));
       if (title && document.title !== title) document.title = title;
     };
 
@@ -97,6 +112,6 @@ export function EnglishLayer() {
       titleObs?.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [lang, href]);
+  }, [lang, href, ov]);
   return null;
 }
