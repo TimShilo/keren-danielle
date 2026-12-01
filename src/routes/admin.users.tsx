@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Field, GhostButton, PageTitle, PrimaryButton, inputClass } from "@/components/admin/ui";
+import { Field, GhostButton, PageTitle, PasswordRules, PrimaryButton, inputClass } from "@/components/admin/ui";
 
 export const Route = createFileRoute("/admin/users")({ component: UsersPage });
 
@@ -108,6 +108,7 @@ function UserSheet({ user, onClose }: { user: UserRow | null; onClose: () => voi
               />
             </Field>
           )}
+          {isNew && <PasswordRules password={password} />}
           {self ? (
             <Field label="תפקיד" hint="אי אפשר לשנות את התפקיד של עצמך.">
               <RoleSelect value={role} onChange={setRole} disabled />
@@ -172,6 +173,7 @@ function PasswordSheet({ user, onClose }: { user: UserRow; onClose: () => void }
               onChange={(e) => setPassword(e.target.value)}
             />
           </Field>
+          <PasswordRules password={password} />
           <div className="flex gap-2 pt-2">
             <PrimaryButton type="submit" disabled={save.isPending}>
               {save.isPending && <Loader2 className="size-4 animate-spin" />} החלפת סיסמה

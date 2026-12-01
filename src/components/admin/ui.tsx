@@ -47,3 +47,24 @@ export function GhostButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>
     />
   );
 }
+
+/** What a new password needs, ticked live while typing. */
+export function PasswordRules({ password, confirm }: { password: string; confirm?: string }) {
+  const rules: { ok: boolean; text: string }[] = [
+    { ok: password.length >= 8, text: "לפחות 8 תווים" },
+    ...(confirm !== undefined ? [{ ok: password.length > 0 && password === confirm, text: "האימות זהה לסיסמה החדשה" }] : []),
+  ];
+  return (
+    <div className="rounded-xl bg-muted/50 p-3 text-xs">
+      <div className="mb-1 font-bold">מה נדרש בסיסמה חדשה:</div>
+      <ul className="space-y-0.5">
+        {rules.map((r) => (
+          <li key={r.text} className={r.ok ? "text-green-700" : "text-muted-foreground"}>
+            {r.ok ? "✓" : "○"} {r.text}
+          </li>
+        ))}
+        <li className="text-muted-foreground">○ מומלץ לשלב אותיות ומספרים, ולא להשתמש בסיסמה שכבר בשימוש במקום אחר</li>
+      </ul>
+    </div>
+  );
+}

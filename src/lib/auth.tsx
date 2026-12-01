@@ -20,7 +20,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      // arriving from the "forgot password" e-mail: the settings screen then asks for a new password only
+      if (event === "PASSWORD_RECOVERY") {
+        try {
+          window.sessionStorage.setItem("kd_recovery", "1");
+        } catch {
+          /* ignore */
+        }
+      }
       setSession(s);
       if (!s) {
         setRoles([]);
